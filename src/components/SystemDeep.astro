@@ -1,0 +1,102 @@
+---
+import type { SystemCase } from '../data/systems';
+import StatusBadge from './StatusBadge.astro';
+import SystemDiagram from './SystemDiagram.astro';
+import BarChart from './BarChart.astro';
+interface Props { system: SystemCase; embedded?: boolean }
+const { system, embedded = false } = Astro.props;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const phones = system.visuals.filter(v => v.phone);
+const wide = system.visuals.filter(v => !v.phone && !v.cardOnly);
+const H = embedded ? 'h3' : 'h2';
+---
+<div class={`sys-deep${embedded ? ' sys-deep--embedded' : ''}`}>
+  {embedded && (
+    <header class="sys-deep__intro">
+      <p class="tech-eyebrow">New · {system.period}</p>
+      <h2>{system.name}</h2>
+      <p class="tech-lead">{system.tagline}</p>
+      <StatusBadge status={system.status} />
+    </header>
+  )}
+
+  <dl class="sys-metrics" aria-label="Measured results">
+    {system.metrics.map(m => <div><dt>{m.value}</dt><dd><strong>{m.label}</strong>{m.note && <span>{m.note}</span>}</dd></div>)}
+  </dl>
+
+  {phones.length > 0 && (
+    <div class="sys-phones" role="list" aria-label="On-device captures">
+      {phones.map(v => <figure role="listitem"><img src={base + v.src} alt={v.alt} width="600" height="1254" loading="lazy" decoding="async" /><figcaption>{v.caption}</figcaption></figure>)}
+    </div>
+  )}
+
+  <section class="sys-block sys-block--split">
+    <div><p class="tech-eyebrow">01 / The problem</p><Fragment set:html={`<${H}>What needed solving</${H}>`} /><p>{system.problem}</p></div>
+    <div><p class="tech-eyebrow">02 / What I designed</p><Fragment set:html={`<${H}>The approach</${H}>`} /><p>{system.designed}</p></div>
+  </section>
+
+  <section class="sys-block">
+    <p class="tech-eyebrow">03 / How it works</p>
+    <Fragment set:html={`<${H}>Architecture</${H}>`} />
+    <SystemDiagram layers={system.architecture} caption={system.architectureCaption} label={system.name} />
+    <ol class="sys-steps">{system.howItWorks.map(step => <li>{step}</li>)}</ol>
+  </section>
+
+  {wide.length > 0 && (
+    <section class="sys-block sys-gallery" aria-label="Captures from the working system">
+      {wide.map((v, i) => <figure class={i === 0 ? 'sys-gallery__lead' : ''}><img src={base + v.src} alt={v.alt} loading="lazy" decoding="async" /><figcaption>{v.caption}</figcaption></figure>)}
+    </section>
+  )}
+
+  <section class="sys-block sys-block--split">
+    <div>
+      <p class="tech-eyebrow">04 / Decisions</p>
+      <Fragment set:html={`<${H}>Architectural choices</${H}>`} />
+      <ul class="sys-list">{system.decisions.map(d => <li>{d}</li>)}</ul>
+    </div>
+    <div class="sys-boundary">
+      <p class="tech-eyebrow">05 / Security & privacy boundaries</p>
+      <Fragment set:html={`<${H}>What it will not do</${H}>`} />
+      <ul class="sys-list">{system.boundaries.map(d => <li>{d}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sys-block">
+    <p class="tech-eyebrow">06 / Challenges</p>
+    <Fragment set:html={`<${H}>What went wrong, and how I resolved it</${H}>`} />
+    <div class="sys-challenges">
+      {system.challenges.map(c => <article><p class="sys-challenges__q"><span aria-hidden="true">✕</span> {c.challenge}</p><p class="sys-challenges__a"><span aria-hidden="true">✓</span> {c.resolution}</p></article>)}
+    </div>
+  </section>
+
+  {(system.chart || system.table) && (
+    <section class="sys-block">
+      <p class="tech-eyebrow">07 / Benchmarks</p>
+      <Fragment set:html={`<${H}>Measured, not estimated</${H}>`} />
+      {system.chart && <BarChart {...system.chart} />}
+      {system.table && (
+        <div class="tech-table-wrap sys-table"><table>
+          <caption>{system.table.caption}</caption>
+          <thead><tr>{system.table.head.map(h => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{system.table.rows.map(r => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody>
+        </table></div>
+      )}
+    </section>
+  )}
+
+  <section class="sys-block sys-block--split">
+    <div>
+      <p class="tech-eyebrow">08 / Verified</p>
+      <Fragment set:html={`<${H}>Evidence</${H}>`} />
+      <ul class="sys-list">{system.verification.map(v => <li>{v}</li>)}</ul>
+    </div>
+    <div>
+      <p class="tech-eyebrow">09 / Status by capability</p>
+      <Fragment set:html={`<${H}>What is done, and what is not</${H}>`} />
+      <ul class="sys-caps">{system.capabilities.map(c => <li><StatusBadge status={c.status} /><span><strong>{c.name}</strong> {c.note}</span></li>)}</ul>
+      {system.remaining.length > 0 && <><p class="sys-caps__more">Still experimental or limited:</p><ul class="sys-list sys-list--quiet">{system.remaining.map(r => <li>{r}</li>)}</ul></>}
+    </div>
+  </section>
+
+  <aside class="sys-ai-note"><p class="tech-eyebrow">How this was built</p><p>{system.aiAssist}</p><ul class="tech-tags" aria-label="Technologies">{system.stack.map(s => <li>{s}</li>)}</ul></aside>
+</div>

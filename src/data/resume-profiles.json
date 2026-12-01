@@ -5,15 +5,15 @@
     "subtitle": "Full-Stack & Local-First Applications",
     "filename": "Chad_Hamilton_Software_Engineer_Revised.pdf",
     "page": "/software/",
-    "summary": "Software developer building local-first web tools, interactive applications, and Python/Node.js services. Ships working interfaces, reliable data flows, and automated tests across independently developed systems.",
+    "summary": "Software developer building local-first applications, an Android launcher, data pipelines and Python/Node.js services. Uses AI-assisted development with explicit review, automated tests and on-device verification.",
     "skills": [
       [
         "Languages & frameworks",
-        "TypeScript, JavaScript, Python, SQL, React, Astro, TanStack Start, FastAPI, Node.js, Three.js"
+        "TypeScript, JavaScript, Python, Kotlin, SQL, React, Astro, TanStack Start, FastAPI, Node.js, Three.js"
       ],
       [
         "Storage & integrations",
-        "SQLite, IndexedDB, REST APIs, OAuth 2.0, EXIF/media processing, Ollama, WebGPU"
+        "SQLite (WAL, FTS5), IndexedDB, REST APIs, OAuth 2.0/PKCE, Electron, Ollama, ONNX/WebGPU"
       ],
       [
         "Delivery & QA",
@@ -22,24 +22,24 @@
     ],
     "projects": [
       [
+        "ICY WORLD Android Launcher",
+        "Kotlin, Android, SHA-256, Tailscale",
+        "Built a launcher whose spatial atlas organizes 106 apps, sites and offline labs; added token-authenticated, hash-verified catalog sync with atomic swap. 29/29 unit tests on a physical phone."
+      ],
+      [
+        "Browsing History Recovery",
+        "Node.js, Electron, SQLite FTS5",
+        "Recovered 298,925 visits from 23 sources into a local archive with idempotent imports, unchanged source hashes and 22 ms full-text search; 67/67 unit tests."
+      ],
+      [
         "Photogression",
         "TypeScript, React, IndexedDB, ONNX/WebGPU",
-        "Built an offline-first photo journal with EXIF import, non-destructive backup/restore, and browser-based 2.5D depth exploration; tested with Vitest and Playwright."
-      ],
-      [
-        "Clip Factory",
-        "TypeScript, Vite, OAuth, media pipelines",
-        "Developed an in-browser editing and batch-processing workflow with media analysis, deduplication, export, and approval-gated publishing."
-      ],
-      [
-        "ICY ALL Control Plane",
-        "React, TypeScript, Node.js",
-        "Created a local service registry and controlled launcher with process diagnostics, allowlisted actions, and automated regression testing."
+        "Built an offline-first photo journal with EXIF import, non-destructive backup/restore, and in-browser depth estimation; tested with Vitest and Playwright."
       ],
       [
         "ICY CERT ENGINE",
         "HTML/JavaScript, local Node/SQLite authoring",
-        "Published a standalone 519-question Security+ study site with search, bookmarks, review ratings, and mobile layout; kept local authoring tools separate from the public app."
+        "Published a standalone 519-question Security+ study site with search, bookmarks, review ratings and mobile layout; kept authoring tools separate from the public app."
       ]
     ]
   },
@@ -49,11 +49,11 @@
     "subtitle": "Local LLM Systems",
     "filename": "Chad_Hamilton_AI_Automation_Engineer_Revised.pdf",
     "page": "/software/",
-    "summary": "Applied AI developer building local LLM workflows, retrieval tools, and automation services. Connects model inference, typed APIs, data stores, and operator review to practical applications.",
+    "summary": "Applied AI developer running local LLM, vision and speech models on constrained hardware and connecting them to applications through typed, guarded interfaces. Builds multi-agent development workflows with human review.",
     "skills": [
       [
         "AI & retrieval",
-        "Ollama, Qwen, ChromaDB, embeddings, semantic search, RAG, structured JSON outputs"
+        "Ollama, Qwen, llama.cpp, ONNX Runtime, Florence-2, SAM 2, Faster Whisper, Kokoro, ChromaDB, RAG, structured outputs"
       ],
       [
         "Development",
@@ -66,24 +66,24 @@
     ],
     "projects": [
       [
-        "Personal Inquiry Engine",
-        "Python, FastAPI, ChromaDB, Ollama",
-        "Built a retrieval-backed investigation service with source filtering, citation handling, versioned persistence, and backend regression tests."
+        "Local Multimodal AI Infrastructure",
+        "Ollama, llama.cpp, ONNX Runtime, FastAPI",
+        "Benchmarked local LLMs on an 8 GB RTX 4060 (Qwen 3.5 4B: 62-65 tok/s, 5/5 probes) and verified vision/speech engines behind a lazy-loading loopback API with GPU unload."
       ],
       [
-        "ICY Fabric & Mind",
-        "TypeScript, SQLite, SSE, local LLMs",
-        "Separated an event store from a bounded local reasoning service; added structured validation, citation checks, and privacy-aware outputs."
+        "Batch Orchestrator",
+        "Python, SQLite WAL, Claude Code, Codex",
+        "Built a provider-neutral agent work queue with workspace locks, byte-preserved prompts, checkpoints and recovery from agent timeouts and quota exhaustion."
       ],
       [
         "ICY Visual Lab AI",
         "Three.js, JavaScript, Ollama",
-        "Connected schema-constrained local model output to interactive 3D scene editing and visual critiques; maintained a separate AI-free edition."
+        "Connected schema-constrained local model output to 3D scene editing; added an approval-gated inspect-and-correct loop with policy-bounded edits."
       ],
       [
-        "Local AI Lab Installer",
-        "PowerShell, Docker, WSL2, Ollama",
-        "Automated workstation setup, localhost service configuration, health checks, repair, and backup/restore workflows."
+        "Personal Inquiry Engine",
+        "Python, FastAPI, ChromaDB, Ollama",
+        "Built a retrieval-backed investigation service with source filtering, citation handling, versioned persistence and backend regression tests."
       ]
     ]
   },
@@ -93,7 +93,7 @@
     "subtitle": "Security Automation",
     "filename": "Chad_Hamilton_Cybersecurity_Analyst_Revised.pdf",
     "page": "/security/",
-    "summary": "Cybersecurity and networking student with technical support experience and independent security-focused engineering. Builds access controls, constrained automation, auditable evidence flows, and recoverable services.",
+    "summary": "Cybersecurity and networking student with technical support experience and independent security-focused engineering: OAuth with PKCE, authenticated device sync, approval-gated automation and privacy-preserving data handling.",
     "skills": [
       [
         "Security",
@@ -105,24 +105,24 @@
       ],
       [
         "Assurance",
-        "Host/Origin/CSRF checks, SHA-256 provenance, Playwright auditing, SQLite backup/restore"
+        "OAuth 2.0/PKCE, AES-256-GCM, Host/Origin/CSRF checks, SHA-256 integrity, Playwright auditing, SQLite backup/restore"
       ]
     ],
     "projects": [
       [
+        "ICY Google Bridge",
+        "Node.js, OAuth 2.0 PKCE, AES-256-GCM",
+        "Built a loopback OAuth bridge with encrypted tokens, least-privilege scopes and single-use payload-bound approvals; verified against a mock API (live account not yet connected)."
+      ],
+      [
+        "ICY WORLD Catalog Sync",
+        "Kotlin, Tailscale, SHA-256",
+        "Designed token-authenticated, read-only phone sync; every file is size- and hash-checked, entries are data only, and failures keep the cached catalog."
+      ],
+      [
         "ICY ALL Control Plane",
         "TypeScript, Node.js, Windows Job Objects",
-        "Implemented paired local access, explicit command allowlists, origin checks, and process-identity validation; built automated tests."
-      ],
-      [
-        "Personal Inquiry Engine",
-        "Python, FastAPI, SQLite",
-        "Added bounded retrieval, URL validation, source restrictions, and safe snapshot recovery to a local investigation backend."
-      ],
-      [
-        "ICY Inspector & Interface Atlas",
-        "Playwright, JavaScript, SHA-256",
-        "Developed read-only application auditing and evidence manifests for reviewing behavior without altering target systems."
+        "Implemented paired local access, command allowlists, origin checks and process-identity validation; model output can propose reads but never execute actions."
       ],
       [
         "ICY CERT ENGINE",
@@ -149,24 +149,24 @@
       ],
       [
         "Operations",
-        "TCP/IP, DNS, Tailscale, process/port diagnostics, Ollama, Git/GitHub, SQLite backups"
+        "TCP/IP, DNS, Tailscale, ADB, process/port diagnostics, NVIDIA GPU monitoring, Ollama, Git/GitHub, SQLite backups"
       ]
     ],
     "projects": [
       [
-        "Local AI Lab Installer",
-        "PowerShell, WSL2, Docker",
-        "Built repeatable installation and maintenance workflows for local AI workstations, including service checks, repair, and backup/restore."
-      ],
-      [
         "ICY ALL Registry & Control",
         "Node.js, TypeScript, Windows",
-        "Organized local applications and services into a monitored catalog with port diagnostics, bounded launch profiles, and process lifecycle controls."
+        "Organized local applications into a monitored catalog with port diagnostics, bounded launch profiles, process lifecycle controls and a guarded command interface."
       ],
       [
-        "ICY Fabric & Media",
-        "SQLite, Node.js, SHA-256",
-        "Built local event handling and content-addressed artifact storage with recoverable records and access controls."
+        "Local AI Infrastructure & Storage",
+        "PowerShell, NTFS junctions, CUDA",
+        "Reclaimed 57 GB on the system drive by byte-verified relocation of model stores and caches; benchmarked GPU memory fit and set sequential workload budgets."
+      ],
+      [
+        "Agent Orchestration & Distributed Tests",
+        "Python, SQLite, ADB, Ray",
+        "Built a locked multi-agent work queue with recovery; ran a laptop + phone workload with heartbeats, timeouts and injected-failure re-queueing (0 lost chunks)."
       ]
     ]
   },
@@ -193,24 +193,24 @@
     ],
     "projects": [
       [
+        "ICY Compute Lab",
+        "CUDA, Taichi, Mitsuba 3, COLMAP, MuJoCo",
+        "Ran 28 GPU and systems experiments (fluids, artificial life, optics, photogrammetry, control) with measured benchmarks and documented failures."
+      ],
+      [
         "Discovery Lab & Convergence",
         "JavaScript, Python, MuJoCo, SciPy",
-        "Built inspectable numerical and physics experiments with exported trajectories, measurement artifacts, and repeatable browser tests."
+        "Built inspectable numerical and physics experiments with exported trajectories, measurement artifacts and repeatable browser tests."
       ],
       [
         "ICY Visual Lab & Movement Lab",
-        "Three.js, WebGL2, TypeScript",
-        "Created a layered 3D design environment and interactive skeletal/movement studies with editable scenes and export workflows."
+        "Three.js, WebGL2, OBJ/BVH",
+        "Created a layered 3D design environment and kinematic movement studies with OBJ, BVH and measurement exports between the two tools."
       ],
       [
-        "ICY Fieldwork",
-        "Python, FastAPI, CV/audio analysis",
-        "Developed workflows linking image regions, temporal signals, and evidence notebooks for exploring captured media."
-      ],
-      [
-        "ORIENT & Android Instruments",
+        "ICY WORLD & Android Instruments",
         "Kotlin, Jetpack Compose",
-        "Built offline-oriented mobile experiments using sensors, orientation, audio, and device-side interfaces."
+        "Built a spatial Android launcher and offline sensor instruments, verified on a physical phone."
       ]
     ]
   }

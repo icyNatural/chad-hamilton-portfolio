@@ -1,0 +1,7 @@
+---
+import { statusInfo, type Status } from '../data/systems';
+interface Props { status: Status; note?: string }
+const { status, note } = Astro.props;
+const info = statusInfo[status];
+---
+<span class={`sys-status sys-status--${status}`} title={note ? `${info.meaning} ${note}` : info.meaning}><span class="sys-status__glyph" aria-hidden="true"></span>{info.label}</span>

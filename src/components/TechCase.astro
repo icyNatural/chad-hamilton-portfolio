@@ -5,9 +5,12 @@ import ConstructionStudy from './TechConstructionStudy.astro';
 import ReviewStudy from './TechReviewStudy.astro';
 import ProjectVideo from './ProjectVideo.astro';
 import { getDemo } from '../data/project-demos';
+import SystemDeep from './SystemDeep.astro';
+import { getEmbeddedSystem } from '../data/systems-index';
 interface Props { slug: string; }
 const project = getProject(Astro.props.slug);
 const demo = getDemo(project.slug);
+const latest = getEmbeddedSystem(project.slug);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 ---
 <Layout title={project.name + ' — Engineering Case Study / ICY TECH'} description={project.summary}>
@@ -19,7 +22,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
     <ul class="tech-tags">{project.stack.map(item => <li>{item}</li>)}</ul>
     <p class="tech-status">{project.live ? 'Public application available' : 'Locally developed application · technical case study'}</p>
     {project.live && <p><a class="tech-button" href={project.live} target="_blank" rel="noopener noreferrer">Open live application ↗</a></p>}
+    {latest && <p><a href="#latest">New in {latest.period}: {latest.name} ↓</a></p>}
   </section>
+  {latest && <section class="tech-shell tech-section" id="latest" aria-label={latest.name}><SystemDeep system={latest} embedded /></section>}
   {demo && <section class="tech-shell tech-section" id="demo" aria-labelledby="demo-heading"><p class="tech-eyebrow">Recorded in the original application</p><h2 id="demo-heading">Watch {demo.name} in action.</h2><ProjectVideo demo={demo} /></section>}
   {project.image && (
     <section class="tech-shell tech-section">
