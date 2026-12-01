@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import {techProjects} from '../../data/tech-projects';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { statusInfo, type Status } from '../../data/systems';
+const statuses = Object.keys(statusInfo) as Status[];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 ---
 <Layout title="How I Build & Verify Projects — ICY TECH" description="A practical look at design decisions, testing, deployment and the evidence behind my independent engineering projects.">
@@ -25,6 +28,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
         <p>Separate original data from derived results, make important actions recoverable and keep permissions explicit. A system should remain understandable when something goes wrong.</p>
       </article>
     </div>
+  </section>
+  <section class="tech-shell tech-section">
+    <h2>How I use AI coding agents</h2>
+    <p class="tech-lead">Much of the implementation code in my recent systems was written by AI coding agents (Claude Code, Codex, Antigravity and others) working under my direction. I define requirements and boundaries, design the architecture, review output and run or inspect the verification. Agents work in locked workspaces and never commit or push; every change waits for my review.</p>
+    <p>When an agent fails—a timeout, exhausted credits, a silent model error—the failure and its recovery are part of the record, not hidden. See the <a href={base + 'projects/agent-orchestrator/'}>Batch Orchestrator case study</a>.</p>
+  </section>
+  <section class="tech-shell tech-section">
+    <h2>Status labels</h2>
+    <p class="tech-lead">An installed engine is not an integrated feature, and a configured network is not a working connection. Each capability on this site carries one of these labels.</p>
+    <ul class="sys-legend">{statuses.map(st => <li><StatusBadge status={st} /><span>{statusInfo[st].meaning}</span></li>)}</ul>
+    <p>Public pages never include browsing records, personal archives, credentials, network addresses or private media. Where a system handles such data, only aggregate counts and test results appear.</p>
   </section>
   <section class="tech-shell tech-section">
     <h2>Explore the implementations</h2>

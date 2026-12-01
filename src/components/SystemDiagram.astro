@@ -1,0 +1,18 @@
+---
+import type { Layer } from '../data/systems';
+interface Props { layers: Layer[]; caption: string; label: string }
+const { layers, caption, label } = Astro.props;
+---
+<figure class="sys-diagram" aria-label={`${label} architecture`}>
+  <ol class="sys-diagram__lanes">
+    {layers.map((layer, index) => (
+      <li class="sys-diagram__lane">
+        <span class="sys-diagram__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <strong class="sys-diagram__name">{layer.name}</strong>
+        <ul>{layer.items.map(item => <li>{item}</li>)}</ul>
+        {layer.boundary && <p class="sys-diagram__boundary"><span aria-hidden="true">⟂</span> {layer.boundary}</p>}
+      </li>
+    ))}
+  </ol>
+  <figcaption>{caption}</figcaption>
+</figure>

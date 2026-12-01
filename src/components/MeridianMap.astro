@@ -1,0 +1,137 @@
+---
+import { getAnyCaseLink } from '../data/systems-index';
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+
+const domains = [
+  { id: 'ai', label: 'Artificial intelligence', x: 500, y: 46 },
+  { id: 'software', label: 'Software', x: 800, y: 112 },
+  { id: 'systems', label: 'Systems', x: 948, y: 300 },
+  { id: 'security', label: 'Security', x: 800, y: 494 },
+  { id: 'data', label: 'Data engineering', x: 500, y: 560 },
+  { id: 'science', label: 'Scientific computing', x: 200, y: 494 },
+  { id: 'mobile', label: 'Mobile', x: 52, y: 300 },
+  { id: 'creative', label: 'Creative computation', x: 200, y: 112 },
+];
+// Hand-placed so labels never collide; positions sit between the domains each system serves.
+const nodes = [
+  { slug: 'icy-world', short: 'ICY WORLD', x: 370, y: 330, d: ['mobile', 'security', 'systems'], big: true },
+  { slug: 'local-ai-infrastructure', short: 'Local AI stack', x: 612, y: 158, d: ['ai', 'systems', 'software'], big: true },
+  { slug: 'agent-orchestrator', short: 'Agent orchestrator', x: 742, y: 226, d: ['systems', 'ai', 'software'], big: true },
+  { slug: 'control', short: 'ICY ALL', x: 640, y: 300, d: ['systems', 'security', 'ai'], big: true },
+  { slug: 'google-bridge', short: 'Google Bridge', x: 700, y: 404, d: ['security', 'software'], big: true },
+  { slug: 'history-archive', short: 'History archive', x: 548, y: 470, d: ['data', 'security', 'software'], big: true },
+  { slug: 'visual-lab', short: 'Visual Lab', x: 318, y: 150, d: ['creative', 'ai', 'software'], big: true },
+  { slug: 'compute-lab', short: 'Compute Lab', x: 330, y: 452, d: ['science', 'systems'], big: true },
+  { slug: 'discovery-lab', short: 'Discovery Lab', x: 196, y: 392, d: ['science', 'creative'] },
+  { slug: 'photogression-spatial', short: 'Photogression', x: 196, y: 214, d: ['creative', 'ai', 'mobile'] },
+  { slug: 'orient', short: 'ORIENT', x: 96, y: 404, d: ['mobile', 'science'] },
+  { slug: 'cert-engine', short: 'CERT ENGINE', x: 872, y: 404, d: ['security', 'software'] },
+  { slug: 'inquiry', short: 'Inquiry Engine', x: 470, y: 238, d: ['ai', 'data'] },
+  { slug: 'fabric', short: 'Fabric', x: 560, y: 380, d: ['data', 'systems', 'security'] },
+  { slug: 'clip-pipeline', short: 'Clip Factory', x: 470, y: 120, d: ['creative', 'software'] },
+].map(n => ({ ...n, link: getAnyCaseLink(n.slug) }));
+const at = Object.fromEntries(domains.map(d => [d.id, d]));
+const labelOf = Object.fromEntries(domains.map(d => [d.id, d.label]));
+
+// Gentle arcs: each edge bends slightly toward the centre of the sky.
+const cx = 500, cy = 303;
+const arc = (x1: number, y1: number, x2: number, y2: number) => {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const qx = mx + (cx - mx) * 0.22, qy = my + (cy - my) * 0.22;
+  return `M${x1} ${y1} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2} ${y2}`;
+};
+// Deterministic faint starfield (no randomness between builds).
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 110 }, () => ({ x: +(rnd() * 1000).toFixed(1), y: +(rnd() * 600).toFixed(1), r: +(rnd() * 0.9 + 0.25).toFixed(2), o: +(rnd() * 0.45 + 0.12).toFixed(2) }));
+---
+<div class="meridian" data-meridian>
+  <div class="meridian__filters" role="group" aria-label="Highlight systems by engineering domain">
+    <button type="button" class="meridian__chip" data-domain="all" aria-pressed="true">All</button>
+    {domains.map(d => <button type="button" class="meridian__chip" data-domain={d.id} aria-pressed="false">{d.label}</button>)}
+  </div>
+  <div class="meridian__frame">
+    <svg class="meridian__sky" viewBox="0 0 1000 600" role="img" aria-labelledby="meridian-title meridian-desc">
+      <title id="meridian-title">Meridian: my engineering domains and the systems that connect them</title>
+      <desc id="meridian-desc">Eight domains form a ring. Fifteen systems sit between the domains they draw on; most connect three. The same list is available below the map.</desc>
+      <defs>
+        <radialGradient id="mer-core" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff" /><stop offset=".55" stop-color="#d6f1f2" /><stop offset="1" stop-color="#8fcfd4" /></radialGradient>
+        <radialGradient id="mer-halo"><stop offset="0" stop-color="#a6dde0" stop-opacity=".28" /><stop offset="1" stop-color="#a6dde0" stop-opacity="0" /></radialGradient>
+        <radialGradient id="mer-domain"><stop offset="0" stop-color="#d8e6a4" stop-opacity=".35" /><stop offset="1" stop-color="#d8e6a4" stop-opacity="0" /></radialGradient>
+        <radialGradient id="mer-dusk" cx="50%" cy="100%" r="65%"><stop offset="0" stop-color="#e9bd92" stop-opacity=".13" /><stop offset=".5" stop-color="#6fb9bf" stop-opacity=".05" /><stop offset="1" stop-color="#0d151a" stop-opacity="0" /></radialGradient>
+        <linearGradient id="mer-horizon" x1="0" x2="1"><stop offset="0" stop-color="#d8e6a4" stop-opacity="0" /><stop offset=".5" stop-color="#d8e6a4" stop-opacity=".35" /><stop offset="1" stop-color="#d8e6a4" stop-opacity="0" /></linearGradient>
+      </defs>
+      <rect width="1000" height="600" fill="url(#mer-dusk)" />
+      <g class="meridian__stars" aria-hidden="true">{stars.map(s => <circle cx={s.x} cy={s.y} r={s.r} opacity={s.o} />)}</g>
+      <ellipse class="meridian__orbit" cx="500" cy="303" rx="448" ry="257" />
+      <ellipse class="meridian__orbit meridian__orbit--inner" cx="500" cy="303" rx="300" ry="170" />
+      <line class="meridian__horizon" x1="40" y1="303" x2="960" y2="303" stroke="url(#mer-horizon)" />
+      {nodes.map(n => n.d.map(id => <path class="meridian__edge" data-domains={id} data-node={n.slug} d={arc(n.x, n.y, at[id].x, at[id].y)} />))}
+      {domains.map(d => (
+        <g class="meridian__domain" data-domain-node={d.id} role="button" tabindex="0" aria-label={`Highlight ${d.label}`}>
+          <circle class="meridian__glow" cx={d.x} cy={d.y} r="26" fill="url(#mer-domain)" />
+          <circle class="meridian__ring" cx={d.x} cy={d.y} r="10.5" />
+          <circle class="meridian__dot" cx={d.x} cy={d.y} r="4" />
+          <text x={d.x} y={d.y + (d.y > 300 ? 34 : d.y < 300 ? -22 : 0)} dx={d.x < 100 ? 22 : d.x > 900 ? -22 : 0} text-anchor={d.x < 100 ? 'start' : d.x > 900 ? 'end' : 'middle'} dy={d.y === 300 ? -18 : 0}>{d.label}</text>
+        </g>
+      ))}
+      {nodes.map(n => (
+        <a href={base + n.link.href} class={`meridian__node${n.big ? ' meridian__node--flagship' : ''}`} data-domains={n.d.join(' ')} data-node={n.slug} data-name={n.link.name} data-kicker={n.link.kicker} data-labels={n.d.map(id => labelOf[id]).join(' · ')}>
+          <title>{`${n.link.name} — ${n.link.kicker}`}</title>
+          {n.big && <circle class="meridian__halo" cx={n.x} cy={n.y} r="20" fill="url(#mer-halo)" />}
+          <circle class="meridian__hit" cx={n.x} cy={n.y} r="16" />
+          <circle class="meridian__pulse" cx={n.x} cy={n.y} r={n.big ? 9.5 : 7} />
+          <circle class="meridian__core" cx={n.x} cy={n.y} r={n.big ? 5.5 : 3.6} />
+          <text x={n.x + (n.big ? 15 : 11)} y={n.y + 5}>{n.short}</text>
+        </a>
+      ))}
+    </svg>
+    <p class="meridian__readout" aria-live="polite" data-readout>
+      <span class="meridian__readout-hint">Hover or focus a star to read it. Choose a discipline to trace its systems.</span>
+    </p>
+  </div>
+  <details class="meridian__list">
+    <summary>List the domains and systems</summary>
+    <ul>{domains.map(d => <li><strong>{d.label}:</strong> {nodes.filter(n => n.d.includes(d.id)).map((n, i) => <>{i > 0 && ', '}<a href={base + n.link.href}>{n.link.name}</a></>)}</li>)}</ul>
+  </details>
+</div>
+<script>
+document.querySelectorAll<HTMLElement>('[data-meridian]').forEach(root => {
+  // On phones the SVG labels are hidden, so the readable list opens by default.
+  if (window.matchMedia('(max-width: 640px)').matches) root.querySelector('details')?.setAttribute('open', '');
+  const chips = root.querySelectorAll<HTMLButtonElement>('[data-domain]');
+  const readout = root.querySelector<HTMLElement>('[data-readout]')!;
+  const hint = readout.innerHTML;
+  const domainName = (id: string) => root.querySelector(`[data-domain="${id}"]`)?.textContent ?? '';
+  const apply = (domain: string) => {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.domain === domain)));
+    root.dataset.active = domain;
+    root.querySelectorAll<SVGElement>('[data-domains]').forEach(el => {
+      const on = domain === 'all' || (el.dataset.domains ?? '').split(' ').includes(domain);
+      el.classList.toggle('is-dim', !on);
+      el.classList.toggle('is-lit', domain !== 'all' && on);
+    });
+    root.querySelectorAll<SVGElement>('[data-domain-node]').forEach(el => el.classList.toggle('is-lit', el.dataset.domainNode === domain));
+    const count = root.querySelectorAll('.meridian__node.is-lit').length;
+    readout.innerHTML = domain === 'all' ? hint : `<span class="meridian__readout-name">${domainName(domain)}</span><span class="meridian__readout-meta">${count} connected systems</span>`;
+  };
+  chips.forEach(c => c.addEventListener('click', () => apply(c.dataset.domain!)));
+  root.querySelectorAll<SVGGElement>('[data-domain-node]').forEach(g => {
+    const toggle = () => { const id = g.dataset.domainNode!; apply(root.dataset.active === id ? 'all' : id); };
+    g.addEventListener('click', toggle);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+  root.querySelectorAll<SVGAElement>('.meridian__node').forEach(a => {
+    const slug = a.dataset.node;
+    const show = (on: boolean) => {
+      root.querySelectorAll<SVGElement>(`.meridian__edge[data-node="${slug}"]`).forEach(e => e.classList.toggle('is-hover', on));
+      a.classList.toggle('is-hover', on);
+      root.classList.toggle('has-hover', on);
+      if (on) readout.innerHTML = `<span class="meridian__readout-name">${a.dataset.name}</span><span class="meridian__readout-meta">${a.dataset.kicker}</span><span class="meridian__readout-domains">${a.dataset.labels}</span>`;
+      else apply(root.dataset.active ?? 'all');
+    };
+    a.addEventListener('mouseenter', () => show(true)); a.addEventListener('mouseleave', () => show(false));
+    a.addEventListener('focus', () => show(true)); a.addEventListener('blur', () => show(false));
+  });
+});
+</script>

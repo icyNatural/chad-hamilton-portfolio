@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+// Public deployments only; each URL returned HTTP 200 on December 1, 2026.
+// Thumbnails are captures of the public pages themselves.
+const realms = [
+  { id: 'observe', label: 'Observe · nature & body' },
+  { id: 'inquiry', label: 'Inquiry · ideas & states' },
+  { id: 'knowledge', label: 'Knowledge · language & study' },
+  { id: 'media', label: 'Media · seeing & sound' },
+  { id: 'creations', label: 'Creations · play & archives' },
+];
+const sites = [
+  { name: 'Sun · Earth · Horizon', realm: 'observe', url: 'https://wonder.icynatural.now', desc: 'Solar altitude, daylight and the horizon as an interactive observatory.', img: 'sun-earth-horizon' },
+  { name: 'ENERGY', realm: 'observe', url: 'https://phases.icynatural.now', desc: 'A physiological observatory modeling energy rhythms and recovery.', img: 'energy' },
+  { name: 'Autonomic Regulation Model', realm: 'observe', url: 'https://icynatural.github.io/Autonomic-Regulation-Model/', desc: 'Interactive model of sympathetic and parasympathetic balance.', img: 'autonomic-regulation-model' },
+  { name: 'Living Cycles', realm: 'observe', url: 'https://livingcycles.icynatural.now', desc: 'A place is never finished: cycles of growth and change.' },
+  { name: 'Icy Movements', realm: 'observe', url: 'https://motion.icynatural.now', desc: 'Spatial training drills for movement practice.' },
+  { name: 'Hoop Focus', realm: 'observe', url: 'https://mylights.icynatural.now', desc: 'Basketball film, drill and shot-breakdown instrument.' },
+  { name: 'Martial Arts Atlas', realm: 'observe', url: 'https://martial.icynatural.now', desc: 'A research library of traditional martial arts.' },
+  { name: 'Day State', realm: 'inquiry', url: 'https://icynatural.github.io/Day-state/', desc: 'A daily state check-in built around chosen words.', img: 'day-state' },
+  { name: 'Cognitive Mode Engine', realm: 'inquiry', url: 'https://icynatural.github.io/cognitive-mode/', desc: 'Maps modes of attention to reasoning prompts.', img: 'cognitive-mode-engine' },
+  { name: 'Inquiry Observatory', realm: 'inquiry', url: 'https://inquiry.icynatural.now', desc: 'Public frontend of the personal inquiry system.' },
+  { name: 'Human Capability', realm: 'inquiry', url: 'https://human.icyclearer.com', desc: 'An investigation atlas of human capability.' },
+  { name: 'Echoes of Now', realm: 'inquiry', url: 'https://reality.icynatural.now', desc: 'Capture before you interpret.' },
+  { name: 'Generative Reality', realm: 'inquiry', url: 'https://icynatural.github.io/generative-reality/', desc: 'A research-facing web essay on agency and affordances.' },
+  { name: 'Semantic Archaeology', realm: 'knowledge', url: 'https://language.icynatural.now', desc: 'Etymology as excavation: how words changed meaning.', img: 'semantic-archaeology' },
+  { name: 'ICY Independent Studies', realm: 'knowledge', url: 'https://study.icyclearer.com', desc: 'An independent-study curriculum with local-only progress.', img: 'icy-independent-studies' },
+  { name: 'ICY CERT', realm: 'knowledge', url: 'https://cert.icyclearer.com', desc: 'Security+ study deck with 519 original records.', },
+  { name: 'Greek Mind Atlas', realm: 'knowledge', url: 'https://greekmind.icynatural.now', desc: 'Concepts and thinkers of Greek philosophy.' },
+  { name: 'Process Lens', realm: 'knowledge', url: 'https://process.icynatural.now', desc: 'The verbs beneath the world.' },
+  { name: 'Photogression', realm: 'media', url: 'https://photogression.icyclearer.com', desc: 'A perception-first field journal for photographic practice.', img: 'photogression' },
+  { name: 'IcySense', realm: 'media', url: 'https://vision.icynatural.now', desc: 'A camera-first visual scanner (earlier public version).', img: 'icysense' },
+  { name: 'ICY ART', realm: 'media', url: 'https://art.icyclearer.com', desc: 'A visual discovery archive.' },
+  { name: 'ICY Music Lab', realm: 'media', url: 'https://music.icyclearer.com', desc: 'A piano explorer.' },
+  { name: 'ICY CLEARER', realm: 'creations', url: 'https://icyclearer.com', desc: 'The living archive: gaming, basketball, photography, music and software.', img: 'icy-clear-v2' },
+  { name: 'Icy Game OS', realm: 'creations', url: 'https://icynatural.github.io/icyNatural-game-os/', desc: 'A game library with an evaluation system.', img: 'icy-game-os' },
+  { name: 'ICY Discovery Deck', realm: 'creations', url: 'https://viral.icyclearer.com', desc: 'A deck of things worth discovering.' },
+  { name: 'IcyLab Playground', realm: 'creations', url: 'https://playground.icynatural.now', desc: 'A sandbox for prototyping interactive ideas.' },
+];
+---
+<Layout title="Visual Atlas — ICY TECH / Chad Hamilton" description="A secondary, visual atlas of Chad Hamilton’s public creative and computational ecosystem: observatories, inquiry tools, study apps, media instruments and archives.">
+  <section class="tech-shell tech-hero">
+    <p class="tech-eyebrow">ICY TECH / Visual atlas</p>
+    <h1>The wider<br /><em>public ecosystem.</em></h1>
+    <p class="tech-lead">Beyond the featured engineering, I keep building small public instruments—observatories, study tools, inquiry maps and archives. This atlas is for wandering. The case studies are where the engineering depth is.</p>
+    <p class="tech-muted">My private inventory tracks 134 websites (56 live, 48 local, 21 unfinished). This page shows a public selection of {sites.length}. Several were prototyped with AI app builders and refined afterward; they are explorations, not production services.</p>
+    <div class="tech-linkrow"><a class="tech-button" href={`${base}#systems`}>Featured systems →</a><a href={`${base}projects/control/#latest`}>How the full atlas works →</a></div>
+  </section>
+  <section class="tech-shell tech-section" data-atlas>
+    <p class="tech-eyebrow"><span class="tech-section-number">01 /</span> Realms</p>
+    <h2>Wander by realm.</h2>
+    <div class="atlas-filters" role="group" aria-label="Filter by realm">
+      <button type="button" class="meridian__chip" data-realm="all" aria-pressed="true">All {sites.length}</button>
+      {realms.map(r => <button type="button" class="meridian__chip" data-realm={r.id} aria-pressed="false">{r.label} · {sites.filter(s => s.realm === r.id).length}</button>)}
+    </div>
+    <div class="atlas-grid">
+      {sites.map(s => (
+        <a class="atlas-tile" href={s.url} target="_blank" rel="noopener noreferrer" data-realm-item={s.realm}>
+          <span class="atlas-tile__media">{s.img ? <img src={`${base}images/atlas/${s.img}.webp`} alt="" loading="lazy" decoding="async" width="640" height="400" /> : <span class="atlas-tile__plaque" aria-hidden="true"><span>{s.name}<small>{realms.find(r => r.id === s.realm)!.label.split(' · ')[0]}</small></span></span>}</span>
+          <span class="atlas-tile__body">
+            <span class="atlas-tile__realm">{realms.find(r => r.id === s.realm)!.label.split(' · ')[0]}</span>
+            <strong>{s.name} <span aria-hidden="true">↗</span></strong>
+            <span class="atlas-tile__desc">{s.desc}</span>
+            <span class="atlas-tile__host">{new URL(s.url).host}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+<script>
+document.querySelectorAll<HTMLElement>('[data-atlas]').forEach(root => {
+  const chips = root.querySelectorAll<HTMLButtonElement>('[data-realm]');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    root.querySelectorAll<HTMLElement>('[data-realm-item]').forEach(t => { t.hidden = chip.dataset.realm !== 'all' && t.dataset.realmItem !== chip.dataset.realm; });
+  }));
+});
+</script>

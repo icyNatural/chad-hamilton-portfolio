@@ -1,0 +1,17 @@
+---
+import type { CaseLink } from '../data/systems-index';
+import StatusBadge from './StatusBadge.astro';
+interface Props { link: CaseLink; index?: number; feature?: boolean }
+const { link, index, feature = false } = Astro.props;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+---
+<article class={`sys-card${feature ? ' sys-card--feature' : ''}${link.phone ? ' sys-card--phone' : ''}`}>
+  {link.image && <a class="sys-card__media" href={base + link.href} tabindex="-1" aria-hidden="true"><img src={base + link.image} alt="" loading="lazy" decoding="async" /></a>}
+  <div class="sys-card__body">
+    <p class="sys-card__kicker">{index !== undefined && <span>{String(index + 1).padStart(2, '0')} /</span>} {link.kicker}</p>
+    <h3><a href={base + link.href}>{link.name}</a></h3>
+    <p>{link.summary}</p>
+    {link.metric && <p class="sys-card__metric"><strong>{link.metric.value}</strong> {link.metric.label}</p>}
+    <div class="sys-card__foot"><StatusBadge status={link.status} />{link.isNew && <span class="sys-card__new">Updated Dec 2026</span>}<a href={base + link.href} aria-label={`Read the ${link.name} case study`}>Case study →</a></div>
+  </div>
+</article>

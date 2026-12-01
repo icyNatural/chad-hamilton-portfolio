@@ -1,5 +1,5 @@
 ---
-interface Props { track?: 'software' | 'security' | 'systems'; detail?: boolean; }
+interface Props { track?: 'software' | 'security' | 'systems'; detail?: boolean; number?: string; }
 const { track, detail = false } = Astro.props;
 const sets = {
   software: {
@@ -18,7 +18,7 @@ const sets = {
 const selected = sets[track ?? 'software'];
 ---
 <section class="tech-shell tech-section tech-section--study" aria-labelledby="academic-evidence-title">
-  <p class="tech-eyebrow"><span class="tech-section-number">{detail ? '01 /' : track ? '02 /' : '03 /'}</span> Education / Collin College</p>
+  <p class="tech-eyebrow"><span class="tech-section-number">{Astro.props.number ? `${Astro.props.number} /` : detail ? '01 /' : track ? '02 /' : '03 /'}</span> Education / Collin College</p>
   <h2 id="academic-evidence-title">{detail ? 'Technical education & training' : 'Coursework that supports the engineering.'}</h2>
   <p class="tech-lead">Collin College · Information Systems Cybersecurity, networking and systems coursework. Dean's List in Fall 2024 and Spring 2025.</p>
   <div class="tech-grid tech-grid--two">

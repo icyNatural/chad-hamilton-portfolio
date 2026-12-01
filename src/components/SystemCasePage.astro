@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SystemDeep from './SystemDeep.astro';
+import StatusBadge from './StatusBadge.astro';
+import SystemCard from './SystemCard.astro';
+import { getSystem, getAnyCaseLink } from '../data/systems-index';
+interface Props { slug: string }
+const system = getSystem(Astro.props.slug);
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+---
+<Layout title={`${system.name} — Engineering Case Study / ICY TECH`} description={system.tagline}>
+  <section class="tech-shell tech-hero sys-hero">
+    <a href={`${base}projects/`}>← All projects</a>
+    <p class="tech-eyebrow">{system.kicker}</p>
+    <h1>{system.name}</h1>
+    <p class="tech-lead">{system.tagline}</p>
+    <div class="sys-hero__meta"><StatusBadge status={system.status} /><span>{system.period}</span><span>{system.domains.join(' · ')}</span></div>
+  </section>
+  <div class="tech-shell sys-page"><SystemDeep system={system} /></div>
+  <section class="tech-shell tech-section">
+    <p class="tech-eyebrow"><span class="tech-section-number">→</span> Connected systems</p>
+    <h2>Related work</h2>
+    <div class="tech-grid">{system.related.map(slug => <SystemCard link={getAnyCaseLink(slug)} />)}</div>
+  </section>
+</Layout>

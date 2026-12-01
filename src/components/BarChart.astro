@@ -1,0 +1,26 @@
+---
+import type { Bar } from '../data/systems';
+interface Props { title: string; unit: string; caption: string; bars: Bar[] }
+const { title, unit, caption, bars } = Astro.props;
+const max = Math.max(...bars.map(b => b.value));
+const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<figure class="sys-chart" aria-labelledby={`${id}-title`}>
+  <p class="sys-chart__title" id={`${id}-title`}>{title} <span>· {unit}</span></p>
+  <ul class="sys-chart__bars" role="list">
+    {bars.map(bar => (
+      <li class="sys-chart__row" tabindex="0" aria-label={`${bar.label}: ${bar.display} ${unit}${bar.note ? `. ${bar.note}` : ''}`}>
+        <span class="sys-chart__label">{bar.label}</span>
+        <span class="sys-chart__track" aria-hidden="true"><span class="sys-chart__fill" style={`--w:${(bar.value / max * 100).toFixed(1)}%`}></span></span>
+        <span class="sys-chart__value">{bar.display}</span>
+        {bar.note && <span class="sys-chart__tip" role="tooltip">{bar.note}</span>}
+      </li>
+    ))}
+  </ul>
+  <figcaption>{caption}</figcaption>
+  <details class="sys-chart__table">
+    <summary>Show as a table</summary>
+    <div class="tech-table-wrap"><table><thead><tr><th scope="col">Model</th><th scope="col">{unit}</th><th scope="col">Note</th></tr></thead>
+    <tbody>{bars.map(bar => <tr><th scope="row">{bar.label}</th><td>{bar.display}</td><td>{bar.note}</td></tr>)}</tbody></table></div>
+  </details>
+</figure>
