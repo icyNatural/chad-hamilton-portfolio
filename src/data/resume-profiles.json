@@ -5,7 +5,7 @@
     "subtitle": "Full-Stack & Local-First Applications",
     "filename": "Chad_Hamilton_Software_Engineer_Revised.pdf",
     "page": "/software/",
-    "summary": "Software developer building local-first applications, an Android launcher, data pipelines and Python/Node.js services. Uses AI-assisted development with explicit review, automated tests and on-device verification.",
+    "summary": "Software developer who builds Android and web apps, data tools, and Python services. Uses AI coding tools during development, then reviews changes and tests the results.",
     "skills": [
       [
         "Languages & frameworks",
@@ -24,22 +24,22 @@
       [
         "ICY WORLD Android Launcher",
         "Kotlin, Android, SHA-256, Tailscale",
-        "Built a launcher whose spatial atlas organizes 106 apps, sites and offline labs; added token-authenticated, hash-verified catalog sync with atomic swap. 29/29 unit tests on a physical phone."
+        "Made an Android launcher that organizes 106 apps, websites, and offline labs. Added authenticated catalog updates that check file hashes before replacing saved data. Passed 29 unit tests on the phone."
       ],
       [
         "Browsing History Recovery",
         "Node.js, Electron, SQLite FTS5",
-        "Recovered 298,925 visits from 23 sources into a local archive with idempotent imports, unchanged source hashes and 22 ms full-text search; 67/67 unit tests."
+        "Combined 298,925 browsing records from 23 sources into a searchable SQLite archive. Added duplicate protection and source-file checks; full-text searches took about 22 ms in testing."
       ],
       [
         "Photogression",
         "TypeScript, React, IndexedDB, ONNX/WebGPU",
-        "Built an offline-first photo journal with EXIF import, non-destructive backup/restore, and in-browser depth estimation; tested with Vitest and Playwright."
+        "Created an offline photo journal with photo metadata imports, backup and restore, and depth estimation that runs in the browser."
       ],
       [
         "ICY CERT ENGINE",
         "HTML/JavaScript, local Node/SQLite authoring",
-        "Published a standalone 519-question Security+ study site with search, bookmarks, review ratings and mobile layout; kept authoring tools separate from the public app."
+        "Published a Security+ study website with 519 original questions, search, bookmarks, review ratings, and a mobile-friendly layout."
       ]
     ]
   },
@@ -49,7 +49,7 @@
     "subtitle": "Local LLM Systems",
     "filename": "Chad_Hamilton_AI_Automation_Engineer_Revised.pdf",
     "page": "/software/",
-    "summary": "Applied AI developer running local LLM, vision and speech models on constrained hardware and connecting them to applications through typed, guarded interfaces. Builds multi-agent development workflows with human review.",
+    "summary": "Develops local AI tools using language, vision, and speech models on consumer hardware. Works with Python and JavaScript services and builds workflows for coordinating coding agents and reviewing their output.",
     "skills": [
       [
         "AI & retrieval",
@@ -68,22 +68,22 @@
       [
         "Local Multimodal AI Infrastructure",
         "Ollama, llama.cpp, ONNX Runtime, FastAPI",
-        "Benchmarked local LLMs on an 8 GB RTX 4060 (Qwen 3.5 4B: 62-65 tok/s, 5/5 probes) and verified vision/speech engines behind a lazy-loading loopback API with GPU unload."
+        "Tested local language models on an RTX 4060 with 8 GB of VRAM. Qwen 3.5 4B reached 62 to 65 tokens per second in the recorded benchmark. Set up local APIs for vision and speech models."
       ],
       [
         "Batch Orchestrator",
         "Python, SQLite WAL, Claude Code, Codex",
-        "Built a provider-neutral agent work queue with workspace locks, byte-preserved prompts, checkpoints and recovery from agent timeouts and quota exhaustion."
+        "Created a work queue for multiple coding agents with project locks, saved checkpoints, and retries when a task times out or a provider hits its limit."
       ],
       [
         "ICY Visual Lab AI",
         "Three.js, JavaScript, Ollama",
-        "Connected schema-constrained local model output to 3D scene editing; added an approval-gated inspect-and-correct loop with policy-bounded edits."
+        "Connected a local AI model to a 3D scene editor. Model suggestions go through a restricted set of scene commands and require approval before changes are applied."
       ],
       [
         "Personal Inquiry Engine",
         "Python, FastAPI, ChromaDB, Ollama",
-        "Built a retrieval-backed investigation service with source filtering, citation handling, versioned persistence and backend regression tests."
+        "Made a research tool that searches saved material, filters sources, and keeps citations with results. Added backend tests and saved investigation history."
       ]
     ]
   },
@@ -93,7 +93,7 @@
     "subtitle": "Security Automation",
     "filename": "Chad_Hamilton_Cybersecurity_Analyst_Revised.pdf",
     "page": "/security/",
-    "summary": "Cybersecurity and networking student with technical support experience and independent security-focused engineering: OAuth with PKCE, authenticated device sync, approval-gated automation and privacy-preserving data handling.",
+    "summary": "Cybersecurity and networking student with customer support and field IT experience. Personal projects include encrypted sign-in, authenticated phone sync, and controls that limit what automated tools can do.",
     "skills": [
       [
         "Security",
@@ -112,22 +112,22 @@
       [
         "ICY Google Bridge",
         "Node.js, OAuth 2.0 PKCE, AES-256-GCM",
-        "Built a loopback OAuth bridge with encrypted tokens, least-privilege scopes and single-use payload-bound approvals; verified against a mock API (live account not yet connected)."
+        "Created a local OAuth sign-in tool with encrypted tokens and one-time approvals. Tested it with a mock API; no live Google account was connected during verification."
       ],
       [
         "ICY WORLD Catalog Sync",
         "Kotlin, Tailscale, SHA-256",
-        "Designed token-authenticated, read-only phone sync; every file is size- and hash-checked, entries are data only, and failures keep the cached catalog."
+        "Set up read-only sync to an Android launcher over Tailscale. Downloads are checked for file size and SHA-256 hash before the saved catalog changes."
       ],
       [
         "ICY ALL Control Plane",
         "TypeScript, Node.js, Windows Job Objects",
-        "Implemented paired local access, command allowlists, origin checks and process-identity validation; model output can propose reads but never execute actions."
+        "Added pairing, allowed-command checks, origin checks, and process checks to a local control tool. AI suggestions cannot run commands without authorization."
       ],
       [
         "ICY CERT ENGINE",
         "Static web app; Security+ SY0-701",
-        "Published a 519-item original recall bank spanning 28 objectives. The published answers have not all received independent factual review."
+        "Published a Security+ practice website with 519 original questions organized by exam objectives. The answers have not all been independently fact-checked."
       ]
     ]
   },
@@ -137,7 +137,7 @@
     "subtitle": "Support & Infrastructure",
     "filename": "Chad_Hamilton_Systems_IT_Infrastructure_Revised.pdf",
     "page": "/systems/",
-    "summary": "IT support professional and independent systems builder with experience troubleshooting customer technology, inventorying field assets, and automating Windows/Linux workstation operations.",
+    "summary": "Hands-on IT support and systems experience through field inventory work, customer troubleshooting, and personal Windows/Linux projects. Uses PowerShell and system diagnostics to keep local tools running.",
     "skills": [
       [
         "Technical support",
@@ -156,17 +156,17 @@
       [
         "ICY ALL Registry & Control",
         "Node.js, TypeScript, Windows",
-        "Organized local applications into a monitored catalog with port diagnostics, bounded launch profiles, process lifecycle controls and a guarded command interface."
+        "Organized local apps and services into one dashboard for launching tools, checking ports, and monitoring processes. Restricted which commands the dashboard can run."
       ],
       [
         "Local AI Infrastructure & Storage",
         "PowerShell, NTFS junctions, CUDA",
-        "Reclaimed 57 GB on the system drive by byte-verified relocation of model stores and caches; benchmarked GPU memory fit and set sequential workload budgets."
+        "Freed 57 GB on the system drive by moving model files and caches, then verifying that the copies matched. Measured GPU memory use to plan which models could run."
       ],
       [
         "Agent Orchestration & Distributed Tests",
         "Python, SQLite, ADB, Ray",
-        "Built a locked multi-agent work queue with recovery; ran a laptop + phone workload with heartbeats, timeouts and injected-failure re-queueing (0 lost chunks)."
+        "Created a multi-agent task queue with recovery and ran tests across a laptop and phone. Failure tests recovered without losing any work chunks."
       ]
     ]
   },
@@ -176,7 +176,7 @@
     "subtitle": "Interactive & Scientific Software",
     "filename": "Chad_Hamilton_Creative_Scientific_Mobile_Revised.pdf",
     "page": "/projects/",
-    "summary": "Cross-disciplinary developer creating interactive 3D environments, computational experiments, media instruments, and Android tools. Turns scientific and creative models into software people can explore.",
+    "summary": "Creates interactive 3D environments, simulations, and Android tools. Projects include scene editing, physics experiments, media tools, and sensor-based interfaces.",
     "skills": [
       [
         "Graphics & media",
@@ -195,22 +195,22 @@
       [
         "ICY Compute Lab",
         "CUDA, Taichi, Mitsuba 3, COLMAP, MuJoCo",
-        "Ran 28 GPU and systems experiments (fluids, artificial life, optics, photogrammetry, control) with measured benchmarks and documented failures."
+        "Ran 28 GPU and systems experiments involving fluids, artificial life, optics, photogrammetry, and control. Recorded measurements and failed runs for comparison."
       ],
       [
         "Discovery Lab & Convergence",
         "JavaScript, Python, MuJoCo, SciPy",
-        "Built inspectable numerical and physics experiments with exported trajectories, measurement artifacts and repeatable browser tests."
+        "Made browser-based physics and numerical experiments with editable settings, exported measurements, and repeatable tests."
       ],
       [
         "ICY Visual Lab & Movement Lab",
         "Three.js, WebGL2, OBJ/BVH",
-        "Created a layered 3D design environment and kinematic movement studies with OBJ, BVH and measurement exports between the two tools."
+        "Created a 3D scene editor and movement experiments. Used OBJ and BVH exports to move models and motion data between tools."
       ],
       [
         "ICY WORLD & Android Instruments",
         "Kotlin, Jetpack Compose",
-        "Built a spatial Android launcher and offline sensor instruments, verified on a physical phone."
+        "Built an Android launcher and offline sensor tools, then tested them on a physical phone."
       ]
     ]
   }
