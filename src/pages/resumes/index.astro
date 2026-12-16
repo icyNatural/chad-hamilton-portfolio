@@ -2,11 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import profiles from '../../data/resume-profiles.json';
 ---
-<Layout title="Role-focused résumés — ICY TECH / Chad Hamilton" description="Five concise, downloadable résumé tracks: software, AI automation, cybersecurity, IT systems, and creative technology.">
+<Layout title="Role-focused resumes — ICY TECH / Chad Hamilton" description="Five concise, downloadable resume tracks: software, AI automation, cybersecurity, IT systems, and creative technology.">
   <section class="tech-shell tech-hero">
     <p class="tech-eyebrow">ICY TECH / Career materials</p>
     <h1>Different roles.<br /><em>One body of work.</em></h1>
-    <p class="tech-lead">I build applications, AI integrations, local infrastructure, and interactive technical tools. These five role-focused résumés highlight different parts of the same independent engineering practice and my previous support work.</p>
+    <p class="tech-lead">I build applications, AI integrations, local infrastructure, and interactive technical tools. These five role-focused resumes highlight different parts of the same independent engineering practice and my previous support work.</p>
     <p>Independent projects are labeled separately from paid employment. The PDFs are generated from a shared, versioned source to keep claims and downloads consistent.</p>
   </section>
   <section class="tech-shell tech-section tech-section--work" aria-labelledby="resume-tracks-title">
@@ -15,7 +15,7 @@ import profiles from '../../data/resume-profiles.json';
     <div class="tech-grid">
       {profiles.map((p,index)=>(
         <article class="tech-card">
-          <p class="tech-eyebrow">{String(index+1).padStart(2,'0')} / Résumé</p>
+          <p class="tech-eyebrow">{String(index+1).padStart(2,'0')} / Resume</p>
           <h3>{p.title}</h3>
           <p class="tech-muted">{p.subtitle}</p>
           <p>{p.summary}</p>
