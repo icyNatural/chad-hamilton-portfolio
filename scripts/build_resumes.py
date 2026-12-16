@@ -54,17 +54,17 @@ for p in profiles:
         story.append(KeepTogether([Paragraph("<b>"+clean(name)+"</b> | "+clean(stack),styles["project"]),Paragraph("- " + clean(bullet),styles["bullet"])]))
     story.append(para("PROFESSIONAL EXPERIENCE","section"))
     experiences = [
-      ("United States Postal Service - Mail Handler / Expeditor | Dec 2019-Present","Coordinate time-sensitive trailer movement and shipping records; verify documentation and resolve operational discrepancies with drivers and management."),
-      ("MyIT Services - Junior IT Consultant / Field IT Intern | May 2025","Inventoried 90+ computers and network assets; scripted PowerShell collection of serial numbers, configurations, and system specifications."),
-      ("Kroger - ClickList Customer Service / Technical Support | 2016-2019","Assisted customers with account, app, and order issues through structured troubleshooting and escalation."),
+      ("United States Postal Service - Mail Handler / Expeditor | Dec 2019-Present","Track trailer movements and shipping paperwork on time-sensitive shifts. Work with drivers and supervisors to correct missing or inconsistent records."),
+      ("MyIT Services - Junior IT Consultant / Field IT Intern | May 2025","Inventoried more than 90 computers and network devices. Wrote PowerShell scripts to collect serial numbers and system details."),
+      ("Kroger - ClickList Customer Service / Technical Support | 2016-2019","Helped customers resolve account, app, and order problems. Escalated issues that needed additional support."),
     ]
     for name, detail in experiences:
         story.append(KeepTogether([Paragraph("<b>"+clean(name)+"</b>",styles["body"]),Paragraph("- "+clean(detail),styles["bullet"])]))
     story += [
       para("EDUCATION & CREDENTIALS","section"),
-      para("Collin College - Cybersecurity and Computer Networking coursework; Dean's List: Fall 2024 and Spring 2025"),
-      para("Earned: Cybersecurity Infrastructure Technician Certificate; Entry-Level Network Support Occupational Skills Award."),
-      para("Microsoft Azure Fundamentals (AZ-900); Microsoft 365 Fundamentals (MS-900); CompTIA A+ Core 1 passed (not A+ certified); Google Technical Support Fundamentals coursework."),
+      para("Collin College - Cybersecurity and Computer Networking coursework. Dean's List, Fall 2024 and Spring 2025."),
+      para("Certificates: Cybersecurity Infrastructure Technician; Entry-Level Network Support Occupational Skills Award."),
+      para("Microsoft Azure Fundamentals (AZ-900), Microsoft 365 Fundamentals (MS-900). CompTIA A+ Core 1 passed (not full A+ certification). Google Technical Support Fundamentals coursework."),
     ]
     doc.build(story)
     pages=len(PdfReader(str(out)).pages)
