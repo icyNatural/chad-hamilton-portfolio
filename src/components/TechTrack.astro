@@ -10,7 +10,7 @@ const {track}=Astro.props;
 const info=trackInfo[track];
 const updatedResume = { software: 'Chad_Hamilton_Software_Engineer_Revised.pdf', security: 'Chad_Hamilton_Cybersecurity_Analyst_Revised.pdf', systems: 'Chad_Hamilton_Systems_IT_Infrastructure_Revised.pdf' }[track];
 const recent = trackSystems[track].map(getAnyCaseLink);
-const emphasis = { software: 'Local AI, mobile sync, data pipelines and AI-assisted tools—each with architecture, benchmarks and limits.', security: 'Approval-bound OAuth, token-authenticated device sync, privacy-preserving data recovery and guarded automation. Independent projects, not paid security work.', systems: 'Service lifecycle control, GPU resource management, agent orchestration and measured distributed experiments.' }[track];
+const emphasis = { software: 'Recent work includes Android tools, recovering and searching large data sets, and running AI models locally. The case studies show the code, tests, and what still needs work.', security: 'These are security features I built into personal projects: sign-in, checked file transfers, and controls on what automation can access. They are not paid security roles.', systems: 'I work on launching and troubleshooting local services, managing storage and GPU use, and testing how tools behave when something fails.' }[track];
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 ---
 <Layout title={`${info.title} — Chad Hamilton / ICY TECH`} description={info.intro}>
