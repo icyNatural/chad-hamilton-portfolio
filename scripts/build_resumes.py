@@ -1,73 +1,102 @@
-#!/usr/bin/env python3
-"""Build five single-page, text-selectable resume PDFs from the public resume profiles."""
+"""Generate the public, single-column Letter resumes used by GitHub Pages."""
 import json
-import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER
+from pypdf import PdfReader
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import inch
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether
-from pypdf import PdfReader
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "public" / "resumes"
-OUT.mkdir(parents=True, exist_ok=True)
-profiles = json.loads((ROOT / "src" / "data" / "resume-profiles.json").read_text(encoding="utf-8"))
-
-def clean(s):
-    # Standard PDF fonts do not contain all Unicode glyphs. Convert only for display.
-    return escape(str(s).replace("—", "-").replace("–", "-").replace("’", "'").replace("•", "-"))
-
-ink = colors.HexColor("#18242B")
-muted = colors.HexColor("#42535B")
-accent = colors.HexColor("#1C6874")
-styles = {
-    "name": ParagraphStyle("Name", fontName="Helvetica-Bold", fontSize=16, leading=18.5, alignment=TA_CENTER, textColor=ink, spaceAfter=3),
-    "role": ParagraphStyle("Role", fontName="Helvetica-Bold", fontSize=9.5, leading=12, alignment=TA_CENTER, textColor=accent, spaceAfter=3),
-    "contact": ParagraphStyle("Contact", fontName="Helvetica", fontSize=8.3, leading=11, alignment=TA_CENTER, textColor=muted, spaceAfter=5),
-    "section": ParagraphStyle("Section", fontName="Helvetica-Bold", fontSize=9.4, leading=12, textColor=accent, spaceBefore=7, spaceAfter=2),
-    "body": ParagraphStyle("Body", fontName="Helvetica", fontSize=8.9, leading=11.2, textColor=ink, spaceAfter=2),
-    "project": ParagraphStyle("Project", fontName="Helvetica-Bold", fontSize=8.9, leading=11.2, textColor=ink, spaceBefore=2, spaceAfter=1),
-    "bullet": ParagraphStyle("Bullet", fontName="Helvetica", fontSize=8.8, leading=11.1, textColor=ink, leftIndent=11, firstLineIndent=-9, spaceAfter=3),
+OUT = ROOT / "public/resumes"
+OUT.mkdir(exist_ok=True)
+WIDTH = letter[0] - 80
+ACCENT = "#106068"
+INK = "#152533"
+MUTED = "#354C59"
+JOBS = json.loads((ROOT / "src/data/employment.json").read_text())
+CONTACT = {
+    "Justchadham@gmail.com": "mailto:Justchadham@gmail.com",
+    "(469) 878-2466": "tel:+14698782466",
+    "tech.icyclearer.com": "https://tech.icyclearer.com/",
+    "github.com/icyNatural": "https://github.com/icyNatural",
 }
-def para(value, style="body"):
-    return Paragraph(clean(value), styles[style])
 
-for p in profiles:
-    out = OUT / p["filename"]
-    doc = SimpleDocTemplate(str(out), pagesize=letter, leftMargin=.62*inch, rightMargin=.62*inch, topMargin=.46*inch, bottomMargin=.44*inch, title="Chad Hamilton - " + p["title"], author="Chad Hamilton")
-    story = [
-        para("CHAD HAMILTON", "name"),
-        para(p["title"].upper() + " | " + p["subtitle"].upper(), "role"),
-        Paragraph('Wylie, TX (DFW) | <link href="mailto:Justchadham@gmail.com" color="#1C6874">Justchadham@gmail.com</link> | (469) 878-2466<br/><link href="https://tech.icyclearer.com" color="#1C6874">tech.icyclearer.com</link> | <link href="https://github.com/icyNatural" color="#1C6874">github.com/icyNatural</link>', styles["contact"]),
-        para("PROFESSIONAL SUMMARY","section"), para(p["summary"]),
-        para("TECHNICAL SKILLS","section"),
-    ]
-    for label, value in p["skills"]:
-        story.append(Paragraph("<b>" + clean(label) + ":</b> " + clean(value), styles["body"]))
-    story.append(para("SELECTED INDEPENDENT PROJECTS","section"))
-    for name, stack, bullet in p["projects"]:
-        story.append(KeepTogether([Paragraph("<b>"+clean(name)+"</b> | "+clean(stack),styles["project"]),Paragraph("- " + clean(bullet),styles["bullet"])]))
-    story.append(para("PROFESSIONAL EXPERIENCE","section"))
-    experiences = [
-      ("United States Postal Service - Mail Handler / Expeditor | Dec 2019-Present","Track trailer movements and shipping paperwork on time-sensitive shifts. Work with drivers and supervisors to correct missing or inconsistent records."),
-      ("MyIT Services - Junior IT Consultant / Field IT Intern | May 2025","Inventoried more than 90 computers and network devices. Wrote PowerShell scripts to collect serial numbers and system details."),
-      ("Kroger - ClickList Customer Service / Technical Support | 2016-2019","Helped customers resolve account, app, and order problems. Escalated issues that needed additional support."),
-    ]
-    for name, detail in experiences:
-        story.append(KeepTogether([Paragraph("<b>"+clean(name)+"</b>",styles["body"]),Paragraph("- "+clean(detail),styles["bullet"])]))
-    story += [
-      para("EDUCATION & CREDENTIALS","section"),
-      para("Collin College - Cybersecurity and Computer Networking coursework. Dean's List, Fall 2024 and Spring 2025."),
-      para("Certificates: Cybersecurity Infrastructure Technician; Entry-Level Network Support Occupational Skills Award."),
-      para("Microsoft Azure Fundamentals (AZ-900), Microsoft 365 Fundamentals (MS-900). CompTIA A+ Core 1 passed (not full A+ certification). Google Technical Support Fundamentals coursework."),
-    ]
-    doc.build(story)
-    pages=len(PdfReader(str(out)).pages)
-    if pages != 1:
-        raise RuntimeError(f"{out.name}: expected 1 page, got {pages}. Revise layout before publishing.")
-    print(f"PASS {out.name}: {out.stat().st_size} bytes, 1 page")
+
+def layout(profile, size):
+    rows = []
+
+    def add(text, pt=size, bold=False, color=INK, gap=0, date=None):
+        style = ParagraphStyle("line", fontName="Helvetica-Bold" if bold else "Helvetica",
+                               textColor=color, fontSize=pt, leading=pt * 1.19)
+        para = Paragraph(text, style)
+        _, height = para.wrap(WIDTH - (103 if date else 0), 792)
+        if date and height > style.leading + .01:
+            raise ValueError(text)
+        rows.append((para, height, gap, date))
+
+    def section(label):
+        add(label.upper(), 10, True, ACCENT, 2)
+
+    add("Chad Hamilton", 26, True)
+    add(escape(profile["title"]), 14, True, ACCENT)
+    links = [f'<link color="{ACCENT}" href="{url}">{name}</link>' for name, url in CONTACT.items()]
+    add(" &nbsp; | &nbsp; ".join(["Wylie, TX"] + links), 10, gap=0.8)
+    add(escape(profile["summary"]), gap=1.5)
+    section("Technical skills")
+    for label, skills in profile["skills"]:
+        add(f"<b>{escape(label)}</b> &nbsp; {escape(skills)}", gap=.3)
+    section("Independent projects")
+    for name, stack, detail in profile["projects"]:
+        add(f'<b>{escape(name)}</b> <font color="{MUTED}"> / {escape(stack)}</font>', gap=1)
+        add(escape(detail))
+    section("Work experience")
+    for company, role, date, detail in JOBS:
+        add(f"<b>{company}</b> / {role}", gap=1, date=date)
+        add(detail)
+    section("Education &amp; credentials")
+    add("<b>Collin College</b> / Cybersecurity and Networking coursework. Dean's List, Fall 2024 and Spring 2025.", gap=.7)
+    add("Cybersecurity Infrastructure Technician, Entry-Level Network Support Occupational Skills Award.", gap=.25)
+    add("<b>Microsoft</b> / Azure Fundamentals (AZ-900) and Microsoft 365 Fundamentals (MS-900).", gap=.25)
+    add("CompTIA A+ Core 1 passed (full A+ certification incomplete). Google Technical Support Fundamentals coursework.", gap=.25)
+    return rows
+
+
+def generate(profile):
+    out = OUT / profile["filename"]
+    # Fit actual wrapped lines, distributing spare space between entries.
+    for size in (11, 10.75, 10.5, 10.25, 10):
+        rows = layout(profile, size)
+        unit = (724 - sum(r[1] for r in rows)) / sum(r[2] for r in rows)
+        if unit >= 3.4:
+            break
+    else:
+        raise ValueError(f"Revise content before publishing {out}")
+    pdf = Canvas(str(out), pagesize=letter, invariant=True)
+    pdf.setAuthor("Chad Hamilton")
+    pdf.setTitle("Chad Hamilton | " + profile["title"])
+    y = 758
+    for para, height, gap, date in rows:
+        y -= unit * gap + height
+        para.drawOn(pdf, 40, y)
+        if date:
+            pdf.setFont("Helvetica", 10)
+            pdf.setFillColor(MUTED)
+            pdf.drawRightString(572, y + height - size, date)
+    pdf.save()
+    reader = PdfReader(out)
+    page = reader.pages[0]
+    text = " ".join(page.extract_text().split())
+    urls = {a.get_object()["/A"]["/URI"] for a in page["/Annots"]}
+    required = [profile["title"], profile["summary"], "Collin College", *CONTACT,
+                *(job[0] for job in JOBS), *(x for row in profile["projects"] + profile["skills"] for x in row)]
+    if len(reader.pages) != 1 or set(CONTACT.values()) != urls or any(x not in text for x in required):
+        raise ValueError(f"Check extraction, pagination and links in {out}")
+    print(f"PASS {out.name}: one page, {size} pt, four links")
+
+
+if __name__ == "__main__":
+    for profile in json.loads((ROOT / "src/data/resume-profiles.json").read_text()):
+        generate(profile)

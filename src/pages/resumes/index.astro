@@ -1,38 +1,45 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import profiles from '../../data/resume-profiles.json';
+import jobs from '../../data/employment.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const evidence:Record<string,string> = {
+  'ai-automation':'/projects/local-ai-infrastructure/',
+  creative:'/projects/compute-lab/'
+};
 ---
-<Layout title="Role-focused resumes — ICY TECH / Chad Hamilton" description="Five concise, downloadable resume tracks: software, AI automation, cybersecurity, IT systems, and creative technology.">
-  <section class="tech-shell tech-hero">
-    <p class="tech-eyebrow">ICY TECH / Career materials</p>
-    <h1>Resumes for<br /><em>different roles.</em></h1>
-    <p class="tech-lead">My background includes customer and field IT support, cybersecurity coursework, and software projects I build independently. Each resume focuses on the experience most relevant to that kind of job.</p>
-    <p>Each version uses the same work history and education. The projects and skills change based on the role, and personal projects are clearly separate from paid work.</p>
-  </section>
-  <section class="tech-shell tech-section tech-section--work" aria-labelledby="resume-tracks-title">
-    <p class="tech-eyebrow"><span class="tech-section-number">01 /</span> Downloadable career tracks</p>
-    <h2 id="resume-tracks-title">Choose a resume</h2>
-    <div class="tech-grid">
-      {profiles.map((p,index)=>(
-        <article class="tech-card">
-          <p class="tech-eyebrow">{String(index+1).padStart(2,'0')} / Resume</p>
-          <h3>{p.title}</h3>
-          <p class="tech-muted">{p.subtitle}</p>
+<Layout title="Chad Hamilton | Resumes" description="Read my experience and download a one-page resume for software, AI, cybersecurity, IT systems or creative technology.">
+  <section class="tech-shell directory">
+    <p class="tech-eyebrow">Chad Hamilton · Dallas–Fort Worth</p>
+    <h1>Resumes</h1>
+    <p>Choose a role to read the highlights here or download the full one-page PDF.</p>
+    {profiles.map(p => (
+      <article class="resume-row" id={p.slug}>
+        <div>
+          <h2>{p.title}</h2>
+          <p>{p.subtitle}</p>
+        </div>
+        <div class="actions">
+          <a href={base+(evidence[p.slug] || p.page)} aria-label={p.title+' project work'}>Projects →</a>
+          <a class="tech-button" href={base+'/resumes/'+p.filename} download={p.filename} aria-label={'Download '+p.title+' PDF'}>Download PDF ↓</a>
+        </div>
+        <details>
+          <summary>Read {p.title} highlights</summary>
           <p>{p.summary}</p>
-          <p class="tech-muted">Selected work: {p.projects.map(project=>project[0]).join(' · ')}</p>
-          <div class="tech-linkrow">
-            <a class="tech-button" href={`/resumes/${p.filename}`} download={p.filename}>Download PDF ↓</a>
-            <a href={p.page}>Explore related projects →</a>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-  <section class="tech-shell tech-section tech-section--quiet">
-    <p class="tech-eyebrow"><span class="tech-section-number">02 /</span> Credentials & scope</p>
-    <h2>Background and qualifications</h2>
-    <p>My project pages show what I built, how I tested it, and what is still being worked on. The 519 original Security+ study questions are practice material and have not all been independently reviewed.</p>
-    <p>I list completed certifications separately from coursework and exams in progress. I passed CompTIA A+ Core 1, but have not completed the full A+ certification.</p>
-    <div class="tech-linkrow"><a href="/education/">Education & training →</a><a href="/projects/">Project case studies →</a><a href="mailto:Justchadham@gmail.com">Contact me →</a></div>
+          <h3>Skills</h3>
+          {p.skills.map(([label, value]) => <p><strong>{label}</strong> · {value}</p>)}
+          <h3>Independent projects</h3>
+          {p.projects.map(([name, stack, detail]) => <p><strong>{name}</strong> · {stack}<br/>{detail}</p>)}
+          <a href={base+'/resumes/'+p.filename}>Open full PDF →</a>
+        </details>
+      </article>
+    ))}
+    <section class="history">
+      <h2>Work experience</h2>
+      {jobs.map(([company, role, dates, detail]) => <p><strong>{company} · {role}</strong><br/>{dates}<br/>{detail}</p>)}
+      <h2>Education &amp; training</h2>
+      <p>Cybersecurity and Computer Networking coursework at Collin College. Microsoft Azure Fundamentals and Microsoft 365 Fundamentals certified. I passed CompTIA A+ Core 1 and have yet to complete the full certification.</p>
+      <div class="tech-linkrow"><a href={base+'/education/'}>Education details →</a><a href="mailto:Justchadham@gmail.com">Email me →</a></div>
+    </section>
   </section>
 </Layout>

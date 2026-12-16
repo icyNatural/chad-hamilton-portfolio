@@ -24,28 +24,48 @@ const timeline = [
 const statuses = Object.keys(statusInfo) as Status[];
 ---
 <Layout title="ICY TECH — Chad Hamilton / Software, AI & Systems" description="I develop interactive applications, AI workflows and technical infrastructure. Explore system case studies, recorded demonstrations, benchmarks and documented limits.">
-  <section class="tech-shell tech-hero tech-home-hero" id="work">
-    <p class="tech-eyebrow">Chad Hamilton · Independent engineering · Dallas–Fort Worth</p>
-    <h1>Software, systems,<br />{' '}and ideas <em>made functional.</em></h1>
-    <p class="tech-lead">I develop interactive applications, AI workflows, and technical infrastructure—from the interface people see to the systems operating beneath it.</p>
-    <div class="tech-linkrow"><a class="tech-button" href={`${base}#systems`}>See the latest systems ↓</a><a href={`${base}software/`}>Software / AI</a><a href={`${base}security/`}>Security</a><a href={`${base}systems/`}>Systems / IT</a><a href={`${base}atlas/`}>Visual atlas</a></div>
-    <div class="tech-metrics tech-process" aria-label="My engineering process"><div><span class="tech-process__number" aria-hidden="true">01 /</span><strong>Build</strong><span>Applications, interfaces, and interactive environments.</span></div><div><span class="tech-process__number" aria-hidden="true">02 /</span><strong>Connect</strong><span>Models, services, data, and automation.</span></div><div><span class="tech-process__number" aria-hidden="true">03 /</span><strong>Verify</strong><span>Working deployments, tests, and measurable behavior.</span></div></div>
+  <section class="tech-shell intro" id="work">
+    <div>
+      <p class="tech-eyebrow">Independent developer · Dallas–Fort Worth</p>
+      <h1>Chad Hamilton</h1>
+      <p class="intro-line">I build Android apps, local AI tools and interactive simulations.</p>
+      <p>My background is in field IT and customer support. I use Kotlin, Python and TypeScript to build software that runs on my own hardware.</p>
+      <div class="tech-linkrow">
+        <a class="tech-button" href="#systems">See my work ↓</a>
+        <a href={base + 'resumes/'}>Choose a resume →</a>
+      </div>
+    </div>
+    <a class="film" href="#demonstrations">
+      <img src={base + 'media/demos/project-highlights.jpg'} alt="A 3D scene in ICY Visual Lab" width="1920" height="1080" fetchpriority="high" />
+      <span>Watch the project reel <b aria-hidden="true">▶︎</b></span>
+    </a>
   </section>
-
-  <section class="tech-section tech-shell" aria-labelledby="meridian-heading">
-    <p class="tech-eyebrow"><span class="tech-section-number">01 /</span> Meridian · how the work connects</p>
-    <h2 id="meridian-heading">Eight disciplines.<br />One connected practice.</h2>
-    <p class="tech-lead">AI, systems, security, data, mobile, scientific computing and creative computation are not separate portfolios. Each system below draws on several. Choose a discipline to light up its systems, or open any star.</p>
-    <MeridianMap />
-  </section>
+  <nav class="tech-shell paths" aria-label="Browse by role">
+    <span class="tech-eyebrow">By role</span>
+    <a href={base+'software/'}>Software & AI</a>
+    <a href={base+'security/'}>Cybersecurity</a>
+    <a href={base+'systems/'}>IT systems</a>
+    <a href={base+'atlas/?realm=media'}>Creative technology</a>
+    <a href={base+'education/'}>Education</a>
+  </nav>
 
   <section class="tech-section tech-shell tech-section--work" id="systems" aria-labelledby="systems-heading">
-    <p class="tech-eyebrow"><span class="tech-section-number">02 /</span> Selected systems · updated December 2026</p>
-    <h2 id="systems-heading">Designed, integrated,<br />measured and evolved.</h2>
-    <p class="tech-lead">The strongest recent engineering. Each case study covers the problem, architecture, security boundaries, what went wrong, measured results and what is still experimental.</p>
-    <div class="sys-grid">{flagships.map((link, i) => <SystemCard link={link} index={i} />)}</div>
+    <p class="tech-eyebrow">01 / Independent projects</p>
+    <h2 id="systems-heading">Selected work</h2>
+    <div class="sys-grid">{flagships.slice(0, 2).map((link, i) => <SystemCard link={link} index={i} />)}</div>
+    <details class="more-work"><summary>Six more case studies in data, automation, security and graphics</summary>
+      <div class="sys-grid">{flagships.slice(2).map((link, i) => <SystemCard link={link} index={i+2} />)}</div>
+    </details>
+    <div class="tech-linkrow"><a href={base+'projects/'}>All projects →</a><a href={base+'evidence/'}>How I test my work →</a><a href="https://github.com/icyNatural">GitHub ↗</a></div>
   </section>
-
+  <DemoShowcase number="02" />
+  <section class="tech-section tech-shell" id="meridian" aria-labelledby="meridian-heading">
+    <p class="tech-eyebrow">Meridian · Eight disciplines</p>
+    <h2 id="meridian-heading">How the projects connect</h2>
+    <p class="tech-lead">An Android launcher also needs secure file transfers. Select a discipline to trace connections like this, then open a star for the case study.</p>
+    <MeridianMap />
+    <div class="tech-linkrow"><a href={base+'atlas/'}>Try the experiments in the Atlas →</a></div>
+  </section>
   <section class="tech-section tech-shell" aria-labelledby="evolution-heading">
     <p class="tech-eyebrow"><span class="tech-section-number">03 /</span> Evolution · eight weeks</p>
     <h2 id="evolution-heading">From applications<br />to infrastructure.</h2>
@@ -53,26 +73,26 @@ const statuses = Object.keys(statusInfo) as Status[];
     <ol class="sys-timeline">{timeline.map(t => <li><time>{t.when}</time><strong>{t.title}</strong><span>{t.text}</span></li>)}</ol>
   </section>
 
-  <DemoShowcase number="04" />
+
 
   <section class="tech-section tech-shell" id="practice" aria-labelledby="practice-heading">
-    <p class="tech-eyebrow"><span class="tech-section-number">05 /</span> How I build</p>
-    <h2 id="practice-heading">AI-assisted engineering,<br />human-owned decisions.</h2>
-    <p class="tech-lead">I build with AI coding agents—Claude Code, Codex, Antigravity and others—and I built the orchestration that coordinates them. Much of the implementation code is agent-written. What I own is the part that determines whether a system is any good:</p>
+    <p class="tech-eyebrow"><span class="tech-section-number">04 /</span> How I build</p>
+    <h2 id="practice-heading">AI-assisted engineering</h2>
+    <p class="tech-lead">I built a tool to coordinate coding agents including Claude Code and Codex. They write much of the implementation. I set requirements, review changes and test the results.</p>
     <div class="sys-practice">
       <div><em>Define</em><strong>Requirements & constraints</strong><span>What the system must do, what it must never do, and what data must survive.</span></div>
       <div><em>Design</em><strong>Architecture & boundaries</strong><span>Trust boundaries, failure behavior, storage and where each capability runs.</span></div>
       <div><em>Direct & review</em><strong>Agents and their output</strong><span>Scoped tasks, locked workspaces, no automatic commits—every change waits for review.</span></div>
-      <div><em>Verify</em><strong>Evidence, not claims</strong><span>Tests, on-device captures and benchmarks; failures and limits stay visible.</span></div>
+      <div><em>Verify</em><strong>Test results</strong><span>Tests, on-device captures and benchmarks; failures and limits stay visible.</span></div>
     </div>
     <h3 style="margin-top:2.5rem">Every capability carries a status</h3>
     <ul class="sys-legend">{statuses.map(s => <li><StatusBadge status={s} /><span>{statusInfo[s].meaning}</span></li>)}</ul>
   </section>
 
   <section class="tech-section tech-shell" aria-labelledby="recent-heading">
-    <p class="tech-eyebrow"><span class="tech-section-number">06 /</span> Also in progress</p>
-    <h2 id="recent-heading">Working, previewed, staged.</h2>
-    <p class="tech-lead">Recent work that is real but not yet a full case study—labeled honestly.</p>
+    <p class="tech-eyebrow"><span class="tech-section-number">05 /</span> Also in progress</p>
+    <h2 id="recent-heading">Project notes</h2>
+    <p class="tech-lead">These projects are still in development.</p>
     <div class="sys-recent">{recentWork.map(w => (
       <article class={w.image ? '' : 'no-image'}>
         {w.image && <img src={base + w.image} alt={`${w.name} interface`} loading="lazy" decoding="async" />}
@@ -82,13 +102,13 @@ const statuses = Object.keys(statusInfo) as Status[];
   </section>
 
   <section class="tech-section tech-shell tech-section--work" aria-labelledby="flagship-heading">
-    <p class="tech-eyebrow"><span class="tech-section-number">07 /</span> Application case studies</p><h2 id="flagship-heading">The interface.<br />The system behind it.</h2>
+    <p class="tech-eyebrow"><span class="tech-section-number">06 /</span> Application case studies</p><h2 id="flagship-heading">Application case studies</h2>
     <p class="tech-lead">Editable scenes, image-derived depth, media pipelines and local services. Each case connects what you can see to the implementation decisions beneath it.</p>
     <div class="tech-grid">{earlier.map(project => <ProjectCard project={project} />)}</div>
     <p class="tech-linkrow"><a href={`${base}projects/`}>Explore all projects →</a><a href={`${base}atlas/`}>Browse the visual atlas →</a></p>
   </section>
-  <TechEducation number="08" />
+  <TechEducation number="07" />
   <CertProject />
-  <section class="tech-section tech-shell"><Ecosystem number="09" /></section>
-  <section class="tech-section tech-shell tech-section--quiet" id="about"><p class="tech-eyebrow"><span class="tech-section-number">10 /</span> The person behind the systems</p><h2>Independent work.<br />Practical technical range.</h2><p class="tech-lead">I’m Chad Hamilton. I build applications, AI integrations, local infrastructure and mobile tools, often connecting technologies that are usually explored separately.</p><p>My strongest experience is in application development, AI integration, systems automation and data work. My security practice shows up as trust boundaries, approval gates and privacy architecture in my own systems, supported by cybersecurity coursework; I’m building toward junior engineering and systems roles, not claiming equal depth in every specialty or paid security-engineering experience.</p><p>My background includes field IT support, hands-on troubleshooting, and cybersecurity and networking coursework at Collin College. Browse the case studies for architecture, tests, benchmarks and documented limitations.</p><div class="tech-linkrow"><a class="tech-button" href="mailto:Justchadham@gmail.com">Let’s talk</a><a href={`${base}resumes/`}>View five résumé tracks →</a><a href="https://github.com/icyNatural">Public GitHub profile ↗</a><a href="https://icyclearer.com">Creative practice ↗</a></div></section>
+  <section class="tech-section tech-shell"><Ecosystem number="08" /></section>
+  <section class="tech-section tech-shell" id="about"><h2>Get in touch</h2><p>For software, IT or creative projects, reach me by email.</p><div class="tech-linkrow"><a class="tech-button" href="mailto:Justchadham@gmail.com">Let’s talk</a><a href={`${base}resumes/`}>Choose a resume →</a><a href="https://github.com/icyNatural">Public GitHub profile ↗</a><a href="https://icyclearer.com">Creative practice ↗</a></div></section>
 </Layout>

@@ -35,7 +35,7 @@ jobs:
       - name: Install PDF build dependencies
         run: python3 -m pip install --disable-pip-version-check reportlab pypdf
 
-      - name: Generate and verify five résumé PDFs
+      - name: Generate and verify five resume PDFs
         run: python3 scripts/build_resumes.py
 
       - name: Install media probe for existing demo tests

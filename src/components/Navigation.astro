@@ -2,13 +2,10 @@
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const links = [
-  { label: 'Home', path: '' },
   { label: 'Projects', path: 'projects/' },
-  { label: 'Software', path: 'software/' },
-  { label: 'Security', path: 'security/' },
-  { label: 'Systems', path: 'systems/' },
+  { label: 'Demos', path: '#demonstrations' },
+  { label: 'Meridian', path: '#meridian' },
   { label: 'Atlas', path: 'atlas/' },
-  { label: 'Education', path: 'education/' },
   { label: 'Resumes', path: 'resumes/' },
 ];
 const isCurrent = (path: string) => {
@@ -20,10 +17,10 @@ const isCurrent = (path: string) => {
 <header class="tech-header">
   <div class="tech-shell tech-header__inner">
     <a class="tech-brand" href={base} aria-label="ICY TECH — Chad Hamilton, home">
-      <span class="tech-brand__mark" aria-hidden="true">i / t</span>
+      <span class="tech-brand__mark" aria-hidden="true">CH</span>
       <span class="tech-brand__text">
         <strong>ICY TECH<span aria-hidden="true">_</span></strong>
-        <small>Chad Hamilton / Independent engineering</small>
+        <small>Chad Hamilton</small>
       </span>
     </a>
 

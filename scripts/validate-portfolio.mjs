@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const origin = process.env.PORTFOLIO_ORIGIN ?? 'http://127.0.0.1:4321';
-const base = '/chad-hamilton-portfolio';
+const base = '/';
 const routes = [
   '/',
   '/projects/energy-engine/',
@@ -41,7 +41,7 @@ for (const route of routes) {
       failedRequests.push(`${request.method()} ${request.url()} — ${request.failure()?.errorText ?? 'failed'}`);
     });
 
-    const url = `${origin}${base}${route}`;
+    const url = `${origin}${base}${route.slice(1)}`;
     const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
     await page.evaluate(async () => { await document.fonts?.ready; });
     await page.evaluate(async () => {
@@ -51,6 +51,7 @@ for (const route of routes) {
         await new Promise((resolve) => setTimeout(resolve, 30));
       }
       scrollTo(0, 0);
+      document.querySelectorAll("img").forEach(image => { image.loading = "eager"; });
       await Promise.all([...document.images].map((image) => {
         if (image.complete) return undefined;
         return new Promise((resolve) => {
@@ -78,7 +79,13 @@ for (const route of routes) {
       originalLinkAvailable: false,
     };
 
-    if (await viewerOpen.count()) {
+    if (route === '/') {
+      viewerChecks = {
+        reel: await page.locator('#demonstrations video[controls]').count() === 1,
+        map: await page.locator('[data-meridian]').count() === 1,
+        resume: await page.locator('.intro a[href="/resumes/"]').count() === 1,
+      };
+    } else if (await viewerOpen.count()) {
       viewerChecks.available = true;
       await viewerOpen.focus();
       await page.keyboard.press('Enter');
@@ -102,7 +109,7 @@ for (const route of routes) {
       }));
       const badInternalLinks = [...document.querySelectorAll('a[href]')]
         .map((anchor) => anchor.getAttribute('href'))
-        .filter((href) => href?.startsWith('/') && !href.startsWith(expectedBase));
+        .filter((href) => href?.startsWith('/') && (!href.startsWith(expectedBase) || href.startsWith('/chad-hamilton-portfolio/')));
 
       return {
         title: document.title,

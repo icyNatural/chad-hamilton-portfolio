@@ -5,10 +5,10 @@ import { techProjects, trackInfo } from '../src/data/tech-projects.ts';
 
 test('homepage retains demonstrations and uses the requested first-person introduction', async () => {
   const home = await fs.readFile(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
-  assert.match(home, /Software, systems,/);
-  assert.match(home, /and ideas <em>made functional\./);
-  assert.match(home, /I develop interactive applications, AI workflows, and technical infrastructure/);
-  for (const phrase of ['Applications, interfaces, and interactive environments.', 'Models, services, data, and automation.', 'Working deployments, tests, and measurable behavior.']) assert.ok(home.includes(phrase));
+  assert.match(home, /<h1>Chad Hamilton<\/h1>/);
+  assert.match(home, /I build Android apps, local AI tools and interactive simulations/);
+  for (const target of ['#systems', '#demonstrations', 'resumes/', 'software/', 'security/', 'systems/', 'atlas/']) assert.ok(home.includes(target));
+  assert.ok(home.indexOf('<SystemCard') < home.indexOf('<MeridianMap'));
   for (const component of ['DemoShowcase', 'TechEducation', 'Ecosystem', 'CertProject']) assert.ok(home.includes(`<${component}`));
 });
 

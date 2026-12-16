@@ -8,6 +8,7 @@ import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/refine.css';
+import '../styles/portfolio.css';
 
 interface Props {
   title?: string;
@@ -55,11 +56,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       <div class="tech-shell tech-footer__inner">
         <div>
           <p class="tech-eyebrow">ICY TECH / Chad Hamilton</p>
-          <p class="tech-footer__statement">Build with intent.<br />Make the work inspectable.</p>
-          <p class="tech-footer__description">Personal, independent engineering across software, security, and systems.</p>
+          <p class="tech-footer__statement">Chad Hamilton</p>
+          <p class="tech-footer__description">Independent developer in Dallas–Fort Worth.</p>
         </div>
         <div class="tech-footer__links">
-          <span class="tech-eyebrow">Connect / inspect</span>
+          <span class="tech-eyebrow">Contact &amp; work</span>
           <a href="mailto:Justchadham@gmail.com">Justchadham@gmail.com</a>
           <a href="https://github.com/icyNatural">GitHub / icyNatural <span aria-hidden="true">↗</span></a>
           <a href={`${base}projects/`}>Explore projects <span aria-hidden="true">→</span></a>

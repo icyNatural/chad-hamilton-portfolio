@@ -39,25 +39,21 @@ const sites = [
   { name: 'IcyLab Playground', realm: 'creations', url: 'https://playground.icynatural.now', desc: 'A sandbox for prototyping interactive ideas.' },
 ];
 ---
-<Layout title="Visual Atlas — ICY TECH / Chad Hamilton" description="A secondary, visual atlas of Chad Hamilton’s public creative and computational ecosystem: observatories, inquiry tools, study apps, media instruments and archives.">
-  <section class="tech-shell tech-hero">
-    <p class="tech-eyebrow">ICY TECH / Visual atlas</p>
-    <h1>The wider<br /><em>public ecosystem.</em></h1>
-    <p class="tech-lead">Beyond the featured engineering, I keep building small public instruments—observatories, study tools, inquiry maps and archives. This atlas is for wandering. The case studies are where the engineering depth is.</p>
-    <p class="tech-muted">My private inventory tracks 134 websites (56 live, 48 local, 21 unfinished). This page shows a public selection of {sites.length}. Several were prototyped with AI app builders and refined afterward; they are explorations, not production services.</p>
-    <div class="tech-linkrow"><a class="tech-button" href={`${base}#systems`}>Featured systems →</a><a href={`${base}projects/control/#latest`}>How the full atlas works →</a></div>
-  </section>
-  <section class="tech-shell tech-section" data-atlas>
-    <p class="tech-eyebrow"><span class="tech-section-number">01 /</span> Realms</p>
-    <h2>Wander by realm.</h2>
+<Layout title="Visual Atlas — ICY TECH / Chad Hamilton" description="A visual atlas of Chad Hamilton’s public creative and computational ecosystem: observatories, inquiry tools, study apps, media instruments and archives.">
+  <section class="tech-shell directory" data-atlas>
+    <p class="tech-eyebrow">Interactive experiments · {sites.length} public sites</p>
+    <h1>Atlas</h1>
+    <p>Track the sun, explore a photo in depth or play a piano. Pick a topic and open an experiment in a new tab. Some are early prototypes built with AI tools.</p>
+    <div class="tech-linkrow"><a href={base+'#meridian'}>Map the connections →</a><a href={base+'projects/control/#latest'}>Atlas architecture →</a></div>
     <div class="atlas-filters" role="group" aria-label="Filter by realm">
       <button type="button" class="meridian__chip" data-realm="all" aria-pressed="true">All {sites.length}</button>
       {realms.map(r => <button type="button" class="meridian__chip" data-realm={r.id} aria-pressed="false">{r.label} · {sites.filter(s => s.realm === r.id).length}</button>)}
     </div>
+    <p role="status" class="tech-muted"></p>
     <div class="atlas-grid">
       {sites.map(s => (
         <a class="atlas-tile" href={s.url} target="_blank" rel="noopener noreferrer" data-realm-item={s.realm}>
-          <span class="atlas-tile__media">{s.img ? <img src={`${base}images/atlas/${s.img}.webp`} alt="" loading="lazy" decoding="async" width="640" height="400" /> : <span class="atlas-tile__plaque" aria-hidden="true"><span>{s.name}<small>{realms.find(r => r.id === s.realm)!.label.split(' · ')[0]}</small></span></span>}</span>
+          <span class="atlas-tile__media">{s.img ? <img src={`${base}images/atlas/${s.img}.webp`} alt={s.name+" interface"} loading="lazy" decoding="async" width="640" height="400" /> : <span class="atlas-tile__plaque" aria-hidden="true"><span>{s.name}<small>{realms.find(r => r.id === s.realm)!.label.split(' · ')[0]}</small></span></span>}</span>
           <span class="atlas-tile__body">
             <span class="atlas-tile__realm">{realms.find(r => r.id === s.realm)!.label.split(' · ')[0]}</span>
             <strong>{s.name} <span aria-hidden="true">↗</span></strong>
@@ -72,9 +68,22 @@ const sites = [
 <script>
 document.querySelectorAll<HTMLElement>('[data-atlas]').forEach(root => {
   const chips = root.querySelectorAll<HTMLButtonElement>('[data-realm]');
+  function filter(active: HTMLButtonElement) {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === active)));
+    const realm = active.dataset.realm;
+    let count = 0;
+    root.querySelectorAll<HTMLElement>('[data-realm-item]').forEach(tile => {
+      tile.hidden = realm !== 'all' && tile.dataset.realmItem !== realm;
+      if (!tile.hidden) count++;
+    });
+    root.querySelector('[role=status]')!.textContent = count + ' experiments';
+  }
+  const url = new URL(location.href);
+  filter(Array.from(chips).find(c => c.dataset.realm === url.searchParams.get('realm')) || chips[0]);
   chips.forEach(chip => chip.addEventListener('click', () => {
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-    root.querySelectorAll<HTMLElement>('[data-realm-item]').forEach(t => { t.hidden = chip.dataset.realm !== 'all' && t.dataset.realmItem !== chip.dataset.realm; });
+    filter(chip);
+    url.searchParams.set('realm', chip.dataset.realm!);
+    history.replaceState(null, '', url);
   }));
 });
 </script>

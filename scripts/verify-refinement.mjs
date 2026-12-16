@@ -103,7 +103,7 @@ async function keyboard(page) {
   // Reset sequential focus starting point by focusing the skip, then use real Tab events.
   await page.locator(`a[href="${skip.href}"]`).first().focus();
   const sequence = [];
-  for (let i = 0; i < 12 && sequence.length < 6; i++) {
+  for (let i = 0; i < 12 && sequence.length < 5; i++) {
     await page.keyboard.press('Tab');
     const state = await focusState(page);
     if (state.inPrimary) {
@@ -111,9 +111,9 @@ async function keyboard(page) {
       sequence.push(state);
     }
   }
-  assert.deepEqual(sequence.map(s => s.text), ['Home', 'Projects', 'Software', 'Security', 'Systems', 'Education'], 'Primary links must be reachable in DOM order');
+  assert.deepEqual(sequence.map(s => s.text), ['Projects', 'Demos', 'Meridian', 'Atlas', 'Resumes'], 'Primary links must be reachable in DOM order');
   await page.keyboard.press('Shift+Tab');
-  assert.equal((await focusState(page)).text, 'Systems', 'Reverse Tab order');
+  assert.equal((await focusState(page)).text, 'Atlas', 'Reverse Tab order');
   return { skip, target, sequence, reverseTab: true };
 }
 
