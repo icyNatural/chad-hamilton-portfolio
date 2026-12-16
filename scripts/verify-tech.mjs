@@ -30,7 +30,7 @@ try{
    await page.locator('img').evaluateAll(es=>es.forEach(e=>e.loading='eager'));
    await page.waitForFunction(()=>[...document.images].every(e=>e.complete),null,{timeout:10000});
    assert.deepEqual(await page.locator('img').evaluateAll(es=>es.filter(e=>(!e.naturalWidth&&!e.closest('dialog:not([open])'))||!e.alt).map(e=>e.src)),[],'Image load/alt');
-   for(const href of await page.locator('a[href]').evaluateAll(es=>es.map(e=>e.href)))links.add(href);
+   for(const href of await page.locator('a[href]').evaluateAll(es=>es.map(e=>new URL(e.getAttribute('href'),document.baseURI).href)))links.add(href);
    if(route==='/projects/visual-lab/'){
     assert.equal(await page.locator('[data-layers] > *').count(),0);await page.locator('[data-add]').click();assert.equal(await page.locator('[data-layers] > *').count(),1);await page.locator('[data-undo]').click();assert.equal(await page.locator('[data-layers] > *').count(),0);
     for(let i=0;i<13;i++)await page.locator('[data-add]').click();assert.equal(await page.locator('[data-layers] > *').count(),12);await page.locator('[data-reset]').click();assert.equal(await page.locator('[data-layers] > *').count(),0);
