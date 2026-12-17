@@ -4,7 +4,7 @@ import profiles from '../../data/resume-profiles.json';
 import jobs from '../../data/employment.json';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const evidence:Record<string,string> = {
-  'ai-automation':'/projects/local-ai-infrastructure/',
+  'ai-agentic':'/projects/local-ai-infrastructure/',
   creative:'/projects/compute-lab/'
 };
 ---
@@ -39,7 +39,7 @@ const evidence:Record<string,string> = {
       {jobs.map(([company, role, dates, detail]) => <p><strong>{company} · {role}</strong><br/>{dates}<br/>{detail}</p>)}
       <h2>Education &amp; training</h2>
       <p>Cybersecurity and Computer Networking coursework at Collin College. Microsoft Azure Fundamentals and Microsoft 365 Fundamentals certified. I passed CompTIA A+ Core 1 and have yet to complete the full certification.</p>
-      <div class="tech-linkrow"><a href={base+'/education/'}>Education details →</a><a href="mailto:Justchadham@gmail.com">Email me →</a></div>
+      <div class="tech-linkrow"><a href={base+'/education/'}>Education details →</a><a href="mailto:icynatural@proton.me">Email me →</a></div>
     </section>
   </section>
 </Layout>

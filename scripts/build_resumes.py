@@ -18,7 +18,7 @@ INK = "#152533"
 MUTED = "#354C59"
 JOBS = json.loads((ROOT / "src/data/employment.json").read_text())
 CONTACT = {
-    "Justchadham@gmail.com": "mailto:Justchadham@gmail.com",
+    "icynatural@proton.me": "mailto:icynatural@proton.me",
     "(469) 878-2466": "tel:+14698782466",
     "tech.icyclearer.com": "https://tech.icyclearer.com/",
     "github.com/icyNatural": "https://github.com/icyNatural",
@@ -67,7 +67,7 @@ def layout(profile, size):
 def generate(profile):
     out = OUT / profile["filename"]
     # Fit actual wrapped lines, distributing spare space between entries.
-    for size in (11, 10.75, 10.5, 10.25, 10):
+    for size in (11, 10.75, 10.5, 10.25, 10, 9.75, 9.5):
         rows = layout(profile, size)
         unit = (724 - sum(r[1] for r in rows)) / sum(r[2] for r in rows)
         if unit >= 3.4:

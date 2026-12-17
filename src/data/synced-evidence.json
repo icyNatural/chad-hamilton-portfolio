@@ -1,0 +1,446 @@
+{
+  "schema": "icy-portfolio-synced-evidence/v1",
+  "owner": "Chad Hamilton",
+  "contactEmail": "icynatural@proton.me",
+  "location": "Dallas-Fort Worth, TX",
+  "sourceUpdatedAt": "2026-12-17",
+  "claimCount": 22,
+  "authorshipTiers": {
+    "human_authored": {
+      "label": "Human-Authored",
+      "description": "Directly written, configured, executed, or earned by Chad Hamilton."
+    },
+    "human_architected_agent_implemented": {
+      "label": "Human-Architected / Agent-Implemented",
+      "description": "Designed, scoped, reviewed, and verified by Chad Hamilton with coding-agent implementation assistance."
+    },
+    "upstream_with_custom_extension": {
+      "label": "Upstream + Custom Extension",
+      "description": "Built on an open-source or upstream runtime/framework with custom local extensions, bridges, or hardening."
+    }
+  },
+  "claims": [
+    {
+      "id": "ev-agentic-01",
+      "domain": "Agentic software engineering",
+      "project": "ICY Ecosystem Agentic Engineering Stack",
+      "claim": "Architected and operated bounded multi-step coding-agent workflows with explicit tool contracts, guardrails, handoff envelopes, and human verification gates across Antigravity, Claude Code, Codex, and OpenCode.",
+      "verificationRecord": "Verified across 40 empirical multi-harness benchmark runs and production ICY workflows (2026-12).",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad designed the continuity protocol, invariants, and verification gates; agent harnesses assisted with implementation and test harnesses.",
+      "tags": [
+        "agentic",
+        "llm",
+        "tool-calling",
+        "guardrails",
+        "workflows",
+        "prompt-engineering",
+        "claude-code",
+        "codex",
+        "ai-engineer"
+      ]
+    },
+    {
+      "id": "ev-agentic-02",
+      "domain": "Agentic software engineering",
+      "project": "ICY Multi-Agent Failure Catalog & Auto-Rescue",
+      "claim": "Cataloged real multi-agent failure modes (config alias rejection, HTTP 413 payload masking, missing bearer tokens, split-brain writes) and engineered deterministic recovery and auto-rescue paths.",
+      "verificationRecord": "Postmortem fixes verified end-to-end with unit tests and live Galaxy S26 Ultra dispatch replays.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad diagnosed live failures, separated config vs. transport errors, and verified fixes with coding-agent support.",
+      "tags": [
+        "agentic",
+        "reliability",
+        "evals",
+        "postmortem",
+        "error-recovery",
+        "debugging",
+        "ai-agent"
+      ]
+    },
+    {
+      "id": "ev-orch-01",
+      "domain": "Multi-agent orchestration",
+      "project": "ICY Batch Orchestrator",
+      "claim": "Built a persistent SQLite-backed Batch Orchestrator with atomic task locking, heartbeat leases, dependency DAG execution, pause/resume/cancel lifecycle, and crash-safe handoff state.",
+      "verificationRecord": "Verified with concurrent lock-acquisition tests and multi-task autonomous batch runs.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad defined the state machine, lock semantics, and recovery invariants; coding agents helped implement Python modules and tests.",
+      "tags": [
+        "orchestration",
+        "multi-agent",
+        "sqlite",
+        "dag",
+        "python",
+        "concurrency",
+        "state-machine",
+        "workflow"
+      ]
+    },
+    {
+      "id": "ev-orch-02",
+      "domain": "Multi-agent orchestration",
+      "project": "ICY Multi-Agent Empirical Performance Atlas",
+      "claim": "Executed an 8-discipline, 5-harness empirical agent benchmark atlas (40 real runs) comparing Antigravity, Claude Code, Codex, OpenCode, and local Qwen4 to establish data-driven model routing.",
+      "verificationRecord": "40 logged benchmark runs with reproducible rubrics, timing, and pass/fail scoring.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad designed the 8-discipline test matrix, ran evaluations, and authored routing policy based on observed scores.",
+      "tags": [
+        "benchmarking",
+        "evaluation",
+        "routing",
+        "multi-agent",
+        "llm-ops",
+        "qwen",
+        "claude",
+        "codex"
+      ]
+    },
+    {
+      "id": "ev-mcp-01",
+      "domain": "MCP servers & integrations",
+      "project": "ICY Native Mobile Dispatch & MCP Peer Server",
+      "claim": "Designed and deployed an MCP peer server enabling cross-agent tool invocation, staged SHA-256 attachment transfer, and structured capability discovery with strict bearer-token isolation.",
+      "verificationRecord": "Verified live tool calls, auth-failure isolation, and attachment integrity checks between desktop and mobile.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad architected the MCP tool schema and auth boundary; coding agents assisted with server boilerplate and test scripts.",
+      "tags": [
+        "mcp",
+        "model-context-protocol",
+        "integrations",
+        "tools",
+        "json-rpc",
+        "api",
+        "auth",
+        "python"
+      ]
+    },
+    {
+      "id": "ev-mcp-02",
+      "domain": "MCP servers & integrations",
+      "project": "ICY MCP Config-Failure Isolation",
+      "claim": "Diagnosed and fixed Runway/peer MCP missing_bearer config faults by enforcing isolated credential validation prior to dispatch so misconfigured connectors fail fast without blocking healthy tools.",
+      "verificationRecord": "Verified via automated fault-injection tests simulating expired/missing MCP bearer headers.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad identified the root cause in production logs and directed the config-isolation patch.",
+      "tags": [
+        "mcp",
+        "integrations",
+        "resilience",
+        "security",
+        "bearer-token",
+        "health-checks"
+      ]
+    },
+    {
+      "id": "ev-auto-01",
+      "domain": "Autonomous AI systems",
+      "project": "ICY Personal Intelligence & Evolution Ledger",
+      "claim": "Built an event-driven autonomous evolution and personal-intelligence loop with bounded execution budgets, explicit AWAITING_USER_VERIFICATION stops, and prompt-injection guardrails.",
+      "verificationRecord": "Verified across Increment 0-3 autonomous runs and Scenario H indirect prompt-injection defense tests.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad defined autonomy boundaries, safety gates, and human-in-the-loop checkpoints; agents implemented event handlers.",
+      "tags": [
+        "autonomous",
+        "ai-agents",
+        "event-bus",
+        "prompt-injection",
+        "safety",
+        "human-in-the-loop",
+        "guardrails"
+      ]
+    },
+    {
+      "id": "ev-modicy-01",
+      "domain": "Local AI infrastructure / MODICY",
+      "project": "MODICY Local AI Runtime",
+      "claim": "Operated local OpenAI-compatible LLM inference (MODICY on 127.0.0.1:8765) serving Qwen4-35B-A3B with 64K-256K context, isolated KV caches, and WDDM GPU memory arbitration on an RTX 4060.",
+      "verificationRecord": "Measured 18.09 tok/s with 12 GPU expert layers (6,812 MiB VRAM) and 62.4 TFLOPS FP8 throughput benchmarks.",
+      "authorship": "upstream_with_custom_extension",
+      "authorshipNote": "Built atop upstream llama.cpp/GGUF inference engines with custom WDDM VRAM arbitration, KV-cache isolation, and local OpenAI-compatible gateway wrappers.",
+      "tags": [
+        "modicy",
+        "local-llm",
+        "llama.cpp",
+        "qwen",
+        "cuda",
+        "gpu",
+        "vram",
+        "openai-api",
+        "inference",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ev-modicy-02",
+      "domain": "Local AI infrastructure / MODICY",
+      "project": "ICY Compute Lab Wave 2 Benchmarks",
+      "claim": "Benchmarked multi-node distributed local inference over persistent SSH tunnels (6 parallel llama3.2:3b streams) and analyzed memory-bandwidth crossover curves across GPU and CPU tiers.",
+      "verificationRecord": "Logged Exp 25-30 throughput, latency, and crossover data with reproducible scripts.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad designed the hardware benchmark topology and interpreted crossover behavior; agents assisted with benchmark harnesses.",
+      "tags": [
+        "distributed-computing",
+        "ssh-tunnel",
+        "ollama",
+        "inference",
+        "hpc",
+        "gpu",
+        "benchmarking"
+      ]
+    },
+    {
+      "id": "ev-arch-01",
+      "domain": "Software architecture",
+      "project": "ICY Storage Resilience & Local-First Services",
+      "claim": "Engineered crash-safe, split-brain-free local persistence using atomic temp-file + fsync + replace writes, SHA-256 content staging, and zero-dependency Node.js/Python service boundaries.",
+      "verificationRecord": "Verified with automated crash-safety and atomic persistence unit tests.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad mandated atomic persistence and zero-dependency portability across ICY services.",
+      "tags": [
+        "architecture",
+        "node",
+        "javascript",
+        "python",
+        "atomic-writes",
+        "local-first",
+        "resilience",
+        "backend"
+      ]
+    },
+    {
+      "id": "ev-test-01",
+      "domain": "Automated testing & debugging",
+      "project": "ICY Automated Verification Suites",
+      "claim": "Built repeatable unit, integration, and fault-injection test suites (Python unittest/pytest and Node node:test) plus PowerShell diagnostic scripts to eliminate regressions before shipping.",
+      "verificationRecord": "100% pass requirement enforced before handoff across ICY services.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad established the mandatory post-edit verification invariant and edge-case test scenarios.",
+      "tags": [
+        "testing",
+        "debugging",
+        "node-test",
+        "pytest",
+        "qa",
+        "automation",
+        "powershell",
+        "ci"
+      ]
+    },
+    {
+      "id": "ev-test-02",
+      "domain": "Automated testing & debugging",
+      "project": "ICY World Explorer & Dispatch Diagnostics",
+      "claim": "Performed root-cause binary-vs-source NDK 28 (16KB ELF alignment) verification and HTTP 413 payload debugging across mobile-to-desktop transports.",
+      "verificationRecord": "Physically verified compiled 16KB-aligned shared libraries on Samsung Galaxy S26 Ultra.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad executed physical device verification and inspected ELF alignment and transport logs.",
+      "tags": [
+        "debugging",
+        "ndk",
+        "elf",
+        "http",
+        "diagnostics",
+        "android",
+        "root-cause"
+      ]
+    },
+    {
+      "id": "ev-deploy-01",
+      "domain": "Linux & Windows deployments",
+      "project": "ICY Hybrid Windows/WSL2/Linux Workstation & Tailnet",
+      "claim": "Configured Windows 11 Pro, WSL2 Ubuntu Linux, PowerShell automation, SSH key-based tunneling, and Modern Standby/Wake-on-LAN diagnostics for reliable cross-machine development.",
+      "verificationRecord": "Daily production operation across Lenovo LOQ workstation, WSL2 Ubuntu, and mobile Tailscale node.",
+      "authorship": "human_authored",
+      "authorshipNote": "Directly configured, maintained, and debugged by Chad Hamilton on personal hardware.",
+      "tags": [
+        "linux",
+        "wsl2",
+        "windows",
+        "powershell",
+        "bash",
+        "ssh",
+        "sysadmin",
+        "deployments",
+        "it-support"
+      ]
+    },
+    {
+      "id": "ev-deploy-02",
+      "domain": "Linux & Windows deployments",
+      "project": "MyIT Field Operations & Endpoint Support",
+      "claim": "Administered Windows desktop provisioning, OS imaging, Active Directory/ticketing workflows, hardware troubleshooting, and PowerShell diagnostics during IT field operations.",
+      "verificationRecord": "Documented field internship experience supporting end-user workstations and network printers.",
+      "authorship": "human_authored",
+      "authorshipNote": "Hands-on field IT technician work performed directly by Chad Hamilton.",
+      "tags": [
+        "windows",
+        "helpdesk",
+        "desktop-support",
+        "active-directory",
+        "hardware",
+        "troubleshooting",
+        "systems",
+        "it"
+      ]
+    },
+    {
+      "id": "ev-android-01",
+      "domain": "Android development",
+      "project": "ICY World Explorer & S26 Ultra Compute Benchmark",
+      "claim": "Developed and physically verified Android native C/JNI/NDK 28 modules using ARMv9 SME/SVE2 and Adreno 840 Vulkan 1.4 compute on Samsung Galaxy S26 Ultra (Snapdragon 8 Elite Gen 5).",
+      "verificationRecord": "Verified 16KB ELF alignment, Java vs Native SME vs Vulkan 1.4 benchmarks, and live 30 FPS perception pipeline on physical S26 Ultra.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad directed architecture, ran adb builds/benchmarks on his S26 Ultra, and validated sensor/hardware bridge behavior.",
+      "tags": [
+        "android",
+        "java",
+        "kotlin",
+        "ndk",
+        "jni",
+        "vulkan",
+        "arm",
+        "mobile",
+        "adb",
+        "c++"
+      ]
+    },
+    {
+      "id": "ev-android-02",
+      "domain": "Android development",
+      "project": "ICY Agent Mobile Hardware Bridge",
+      "claim": "Built reference-counted Android hardware bridge (`MobileHardwareBridge.java`) managing Sensor, Camera, and notification lifecycles safely without memory or wake-lock leaks.",
+      "verificationRecord": "Verified ref-counted acquire()/release() behavior and indirect prompt-injection notification sanitization on S26 Ultra.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad designed the mobile continuity layer and tested lifecycle/security scenarios directly on device.",
+      "tags": [
+        "android",
+        "java",
+        "sensors",
+        "mobile",
+        "security",
+        "lifecycle",
+        "software"
+      ]
+    },
+    {
+      "id": "ev-api-01",
+      "domain": "API development",
+      "project": "ICY Career Server & ICY Remote Gateway",
+      "claim": "Built REST and OpenAI-compatible HTTP APIs in Node.js (ESM) and Python with strict input validation, bounded timeouts, structured JSON error envelopes, and token/cookie authentication.",
+      "verificationRecord": "Verified via automated HTTP endpoint tests covering GET/POST/PATCH, auth gates, and graceful offline fallbacks.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad specified the API contracts, auth gates, and offline-first fallback behavior.",
+      "tags": [
+        "api",
+        "rest",
+        "node",
+        "python",
+        "http",
+        "json",
+        "backend",
+        "webhooks",
+        "openai-api"
+      ]
+    },
+    {
+      "id": "ev-netsec-01",
+      "domain": "Networking & cybersecurity",
+      "project": "ICY Zero-Exposure Tailnet & Security Hardening",
+      "claim": "Hardened private local services using loopback-only binding (`127.0.0.1`), Tailscale WireGuard mesh networking, bearer-token/HttpOnly cookie gates, CSP/origin auditing, and recursive token redaction.",
+      "verificationRecord": "Verified zero public port exposure, Tailscale-only remote access, and automated secret-redaction checks.",
+      "authorship": "human_architected_agent_implemented",
+      "authorshipNote": "Chad enforced zero-public-exposure security posture and privacy-first Proton email hygiene.",
+      "tags": [
+        "cybersecurity",
+        "networking",
+        "tailscale",
+        "wireguard",
+        "tcp-ip",
+        "tls",
+        "csp",
+        "auth",
+        "zero-trust",
+        "soc"
+      ]
+    },
+    {
+      "id": "ev-netsec-02",
+      "domain": "Networking & cybersecurity",
+      "project": "ICY AI Security Guardrails & Security+ SY0-701 Prep",
+      "claim": "Engineered indirect prompt-injection guardrails for mobile notification ingestion and actively preparing for CompTIA Security+ (SY0-701) covering SOC triage, IAM, SIEM concepts, and GRC.",
+      "verificationRecord": "Passed Scenario H adversarial notification test; actively completing SY0-701 domain labs.",
+      "authorship": "human_authored",
+      "authorshipNote": "Chad performs direct Security+ exam preparation and adversarial security validation.",
+      "tags": [
+        "security",
+        "security-plus",
+        "sy0-701",
+        "prompt-injection",
+        "grc",
+        "iam",
+        "siem",
+        "cyber-defense"
+      ]
+    },
+    {
+      "id": "ev-pub-01",
+      "domain": "Public & third-party deliveries",
+      "project": "Chad Hamilton Technical Portfolio & ICY Public Hubs",
+      "claim": "Published and maintained public technical portfolio hubs (`tech.icyclearer.com` and `icynatural.github.io/chad-hamilton-portfolio`) showcasing software, systems, and cybersecurity engineering tracks.",
+      "verificationRecord": "Live public static web deployments with sanitized case studies and track-specific resumes.",
+      "authorship": "human_authored",
+      "authorshipNote": "Curated, edited, and published by Chad Hamilton for employer review.",
+      "tags": [
+        "portfolio",
+        "public-delivery",
+        "web",
+        "html",
+        "css",
+        "javascript",
+        "documentation",
+        "git",
+        "github-pages"
+      ],
+      "publicUrl": "https://icynatural.github.io/chad-hamilton-portfolio/"
+    },
+    {
+      "id": "ev-edu-01",
+      "domain": "Education & Certifications",
+      "project": "CompTIA Security+ SY0-701 & ICY CERT Independent Curriculum",
+      "claim": "Active CompTIA Security+ (SY0-701) candidate and structured independent engineering curriculum covering Linux sysadmin, TCP/IP networking, SQL/data pipelines, and GPU/AI systems via ICY CERT.",
+      "verificationRecord": "Ongoing exam prep tracked with active understanding assessments (exam completion scheduled in Skill Gaps).",
+      "authorship": "human_authored",
+      "authorshipNote": "Personal study and certification progress earned solely by Chad Hamilton.",
+      "tags": [
+        "education",
+        "certification",
+        "security-plus",
+        "sy0-701",
+        "linux",
+        "networking",
+        "continuous-learning"
+      ],
+      "publicUrl": "https://cert.icyclearer.com"
+    },
+    {
+      "id": "ev-work-01",
+      "domain": "Work History",
+      "project": "MyIT Field Support Internship",
+      "claim": "IT Field Support Intern (MyIT): hands-on Windows workstation troubleshooting, hardware repair/deployment, network connectivity diagnostics, user onboarding, and PowerShell support scripting.",
+      "verificationRecord": "Verified professional internship listed on audited Systems/IT and Software resumes.",
+      "authorship": "human_authored",
+      "authorshipNote": "Direct on-site professional IT support experience by Chad Hamilton.",
+      "tags": [
+        "work-history",
+        "internship",
+        "myit",
+        "helpdesk",
+        "systems-support",
+        "windows",
+        "troubleshooting",
+        "customer-service"
+      ]
+    }
+  ]
+}

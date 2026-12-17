@@ -1,216 +1,221 @@
 [
   {
-    "slug": "software",
-    "title": "Software Engineer",
-    "subtitle": "Full-Stack & Local-First Applications",
-    "filename": "Chad_Hamilton_Software_Engineer_Revised.pdf",
+    "slug": "ai-agentic",
+    "title": "AI Agentic Engineer",
+    "subtitle": "Multi-Agent Orchestration, Local LLMs & MCP",
+    "filename": "Chad_Hamilton_AI_Agentic_Engineer.pdf",
     "page": "/software/",
-    "summary": "Software developer who builds Android and web apps, data tools, and Python services. Uses AI coding tools during development, then reviews changes and tests the results.",
+    "summary": "Builds multi-agent coding workflows, local OpenAI-compatible model routers, and MCP tool integrations on consumer GPU hardware. Defines architecture, fail-closed boundaries, and benchmarks; directs coding agents, debugs production code, and verifies outputs with automated tests.",
     "skills": [
       [
-        "Languages & frameworks",
-        "TypeScript, JavaScript, Python, Kotlin, SQL, React, Astro, TanStack Start, FastAPI, Node.js, Three.js"
+        "Agentic & AI systems",
+        "Multi-agent orchestration (Claude Code, Codex, Antigravity), MCP (Playwright MCP 25 tools, Codex Node REPL), Ollama, Qwen3.5, Gemma3/4, llama.cpp, ChromaDB, RAG, structured JSON outputs"
       ],
       [
-        "Storage & integrations",
-        "SQLite (WAL, FTS5), IndexedDB, REST APIs, OAuth 2.0/PKCE, Electron, Ollama, ONNX/WebGPU"
+        "Engineering & APIs",
+        "Python, FastAPI, Pydantic, TypeScript, JavaScript, Node.js 24, SQLite (WAL), REST APIs, SSE, ONNX Runtime/WebGPU, NVML GPU telemetry"
       ],
       [
-        "Delivery & QA",
-        "Git/GitHub, Vercel, Docker, Vitest, Playwright, pytest, responsive testing"
+        "Verification & ops",
+        "pytest, Vitest, Playwright, benchmark harnesses, Docker/Compose, WSL2, PowerShell, Tailscale/OpenSSH hardening, Git/GitHub, n8n"
       ]
     ],
     "projects": [
       [
-        "ICY WORLD Android Launcher",
-        "Kotlin, Android, SHA-256, Tailscale",
-        "Made an Android launcher that organizes 106 apps, websites, and offline labs. Added authenticated catalog updates that check file hashes before replacing saved data. Passed 29 unit tests on the phone."
+        "Batch Orchestrator",
+        "Python, SQLite WAL, Claude Code, Codex, Antigravity",
+        "Architected a provider-neutral multi-agent work queue running 42 batches (97 tasks) with workspace locks, byte-preserved prompts, timeout/quota recovery, and a fail-closed PreToolUse scope guard."
       ],
       [
-        "Browsing History Recovery",
-        "Node.js, Electron, SQLite FTS5",
-        "Combined 298,925 browsing records from 23 sources into a searchable SQLite archive. Added duplicate protection and source-file checks; full-text searches took about 22 ms in testing."
+        "MODICY Local Model Router",
+        "Python, FastAPI, Pydantic, Ollama, NVML",
+        "Architected an OpenAI-compatible FastAPI router with an NVML VRAM guard for an 8 GB RTX 4060. Ran a 78-run benchmark lifting 4B accuracy from 0.573 to 0.709 and fixed a router.py thinking-token bug."
       ],
       [
-        "Photogression",
-        "TypeScript, React, IndexedDB, ONNX/WebGPU",
-        "Created an offline photo journal with photo metadata imports, backup and restore, and depth estimation that runs in the browser."
+        "MCP Tooling & Verification Stack",
+        "Playwright MCP, Codex Node REPL MCP, Node.js, TypeScript",
+        "Integrated and verified Playwright MCP (25 browser inspection tools) and Codex Node REPL MCP to give coding agents repeatable runtime and UI verification loops under human review."
       ],
       [
-        "ICY CERT ENGINE",
-        "HTML/JavaScript, local Node/SQLite authoring",
-        "Published a Security+ study website with 519 original questions, search, bookmarks, review ratings, and a mobile-friendly layout."
+        "Personal Inquiry Engine & ICY Mind",
+        "Python, FastAPI, ChromaDB, SQLite, Ollama",
+        "Directed architecture and regression testing for a local retrieval backend (161 backend tests) and loopback event bus with schema validation, citation checks, and prompt-injection boundaries."
       ]
     ]
   },
   {
-    "slug": "ai-automation",
-    "title": "AI Applications & Automation",
-    "subtitle": "Local LLM Systems",
-    "filename": "Chad_Hamilton_AI_Automation_Engineer_Revised.pdf",
+    "slug": "software",
+    "title": "Software Engineer",
+    "subtitle": "Full-Stack & Local-First Systems",
+    "filename": "Chad_Hamilton_Software_Engineer.pdf",
     "page": "/software/",
-    "summary": "Develops local AI tools using language, vision, and speech models on consumer hardware. Works with Python and JavaScript services and builds workflows for coordinating coding agents and reviewing their output.",
+    "summary": "Full-stack software developer building local-first web apps, Python/FastAPI and Node.js services, and developer tooling. Defines specifications, data schemas, and security contracts; directs multi-agent implementation, reviews and debugs code, and verifies releases with automated test suites.",
     "skills": [
       [
-        "AI & retrieval",
-        "Ollama, Qwen, llama.cpp, ONNX Runtime, Florence-2, SAM 2, Faster Whisper, Kokoro, ChromaDB, RAG, structured outputs"
+        "Languages & frameworks",
+        "TypeScript, JavaScript (ESM), Python, Kotlin, SQL, React, TanStack Start, Astro, Vite, Node.js 24, FastAPI, Pydantic, Three.js"
       ],
       [
-        "Development",
-        "Python, FastAPI, Pydantic, TypeScript, Node.js, SQLite, REST APIs, SSE"
+        "Data & integrations",
+        "SQLite (WAL, FTS5), IndexedDB, DuckDB, REST APIs, SSE, OAuth 2.0/PKCE, MCP (Playwright 25 tools, Codex Node REPL), Ollama, ONNX/WebGPU"
       ],
       [
-        "Operations & testing",
-        "Docker, WSL2, n8n, PowerShell, Git, Playwright, pytest, Vitest"
+        "Testing & delivery",
+        "Vitest, Playwright, pytest, Git/GitHub, Vercel, Docker/Compose, PowerShell, responsive and on-device QA"
       ]
     ],
     "projects": [
       [
-        "Local Multimodal AI Infrastructure",
-        "Ollama, llama.cpp, ONNX Runtime, FastAPI",
-        "Tested local language models on an RTX 4060 with 8 GB of VRAM. Qwen 3.5 4B reached 62 to 65 tokens per second in the recorded benchmark. Set up local APIs for vision and speech models."
+        "MODICY & Batch Orchestrator",
+        "Python, FastAPI, SQLite WAL, Multi-Agent CLI",
+        "Architected an OpenAI-compatible FastAPI router (78-run benchmark lifting 4B accuracy from 0.573 to 0.709; fixed router.py thinking-token bug) and a 42-batch/97-task agent queue with fail-closed scope guards."
       ],
       [
-        "Batch Orchestrator",
-        "Python, SQLite WAL, Claude Code, Codex",
-        "Created a work queue for multiple coding agents with project locks, saved checkpoints, and retries when a task times out or a provider hits its limit."
+        "ICY ALL Registry & Control Plane",
+        "TypeScript, React, Node.js, Windows Job Objects",
+        "Defined architecture and test contracts for a typed registry and local control plane tracking 100 systems and 68 relationships with allowlisted launches, process-identity checks, and Origin/CSRF validation."
       ],
       [
-        "ICY Visual Lab AI",
-        "Three.js, JavaScript, Ollama",
-        "Connected a local AI model to a 3D scene editor. Model suggestions go through a restricted set of scene commands and require approval before changes are applied."
+        "Photogression & Browsing History Recovery",
+        "TypeScript, React, IndexedDB, Electron, SQLite FTS5",
+        "Directed and verified an offline photo journal with EXIF import and browser Depth Anything V2 (143 Vitest, 42 Playwright checks) plus a 298,925-visit SQLite FTS5 archive with 22 ms search (67/67 unit tests)."
       ],
       [
-        "Personal Inquiry Engine",
-        "Python, FastAPI, ChromaDB, Ollama",
-        "Made a research tool that searches saved material, filters sources, and keeps citations with results. Added backend tests and saved investigation history."
+        "ICY CERT ENGINE",
+        "TypeScript, HTML/JS, Node.js 24, SQLite",
+        "Shipped a standalone 519-item Security+ SY0-701 study web app paired with a local Node/SQLite authoring workflow, search, objective filters, bookmarks, and offline export."
       ]
     ]
   },
   {
     "slug": "cybersecurity",
-    "title": "Junior Cybersecurity Analyst",
-    "subtitle": "Security Automation",
-    "filename": "Chad_Hamilton_Cybersecurity_Analyst_Revised.pdf",
+    "title": "Cybersecurity Analyst",
+    "subtitle": "Access Boundaries, Hardening & Security Assurance",
+    "filename": "Chad_Hamilton_Cybersecurity_Analyst.pdf",
     "page": "/security/",
-    "summary": "Cybersecurity and networking student with customer support and field IT experience. Personal projects include encrypted sign-in, authenticated phone sync, and controls that limit what automated tools can do.",
+    "summary": "Cybersecurity and networking student combining coursework in intrusion detection, firewalls, and OS security with field IT and technical support experience. Designs least-privilege access boundaries, fail-closed agent guardrails, Tailscale/OpenSSH firewall hardening, and hash-verified sync across Windows, Linux, and Android.",
     "skills": [
       [
-        "Security",
-        "Network analysis, Wireshark, Splunk, least privilege, allowlists, authentication boundaries, incident documentation"
+        "Security & hardening",
+        "Wireshark, Splunk, TCP/IP, DNS, Tailscale mesh & OpenSSH firewall hardening, firewall/IDPS concepts, log analysis, OSINT fundamentals, incident documentation"
       ],
       [
-        "Platforms",
-        "Windows, Linux/WSL2, TCP/IP, DNS, Docker, PowerShell, Python, TypeScript, Node.js"
+        "App & AI security",
+        "Fail-closed PreToolUse scope guards, allowlists, OAuth 2.0/PKCE, AES-256-GCM, Host/Origin/CSRF checks, loopback binding, Windows Job Objects, SHA-256 integrity, prompt-injection boundaries"
       ],
       [
-        "Assurance",
-        "OAuth 2.0/PKCE, AES-256-GCM, Host/Origin/CSRF checks, SHA-256 integrity, Playwright auditing, SQLite backup/restore"
+        "Platforms & scripting",
+        "PowerShell, Python, TypeScript/Node.js, Linux (Ubuntu/WSL2), Windows 10/11 & Server coursework, Docker, SQLite, Playwright read-only auditing"
       ]
     ],
     "projects": [
       [
-        "ICY Google Bridge",
-        "Node.js, OAuth 2.0 PKCE, AES-256-GCM",
-        "Created a local OAuth sign-in tool with encrypted tokens and one-time approvals. Tested it with a mock API; no live Google account was connected during verification."
+        "Batch Orchestrator PreToolUse Guard",
+        "Python, SQLite WAL, PreToolUse Hooks",
+        "Designed a fail-closed PreToolUse scope guard governing 42 multi-agent batches (97 tasks), enforcing workspace confinement, command allowlists, and human-reviewed execution boundaries."
       ],
       [
-        "ICY WORLD Catalog Sync",
-        "Kotlin, Tailscale, SHA-256",
-        "Set up read-only sync to an Android launcher over Tailscale. Downloads are checked for file size and SHA-256 hash before the saved catalog changes."
+        "Tailscale & OpenSSH Workstation Hardening",
+        "Tailscale, OpenSSH, Windows Firewall, WSL2, Android",
+        "Hardened remote administration across Windows, WSL2, and Android using Tailscale private mesh routing, interface-scoped OpenSSH firewall rules, key-based auth, and minimal port exposure."
       ],
       [
-        "ICY ALL Control Plane",
-        "TypeScript, Node.js, Windows Job Objects",
-        "Added pairing, allowed-command checks, origin checks, and process checks to a local control tool. AI suggestions cannot run commands without authorization."
+        "ICY ALL Control Plane & ICY Google Bridge",
+        "TypeScript, Node.js, OAuth 2.0 PKCE, AES-256-GCM",
+        "Specified loopback checks, exact Host/Origin/CSRF validation, and Windows Job Object containment alongside an encrypted PKCE sign-in tool with single-use approvals verified against a mock API."
       ],
       [
-        "ICY CERT ENGINE",
-        "Static web app; Security+ SY0-701",
-        "Published a Security+ practice website with 519 original questions organized by exam objectives. The answers have not all been independently fact-checked."
+        "ICY Inspector & ICY CERT ENGINE",
+        "Node.js, Playwright, SHA-256, Security+ SY0-701",
+        "Directed a read-only Playwright auditor producing SHA-256 evidence manifests and published a 519-item Security+ SY0-701 practice bank across 28 exam objectives."
       ]
     ]
   },
   {
     "slug": "systems",
-    "title": "IT Systems Specialist",
-    "subtitle": "Support & Infrastructure",
-    "filename": "Chad_Hamilton_Systems_IT_Infrastructure_Revised.pdf",
+    "title": "Systems & IT Infrastructure",
+    "subtitle": "Operations, Automation & Workstation Support",
+    "filename": "Chad_Hamilton_Systems_IT_Infrastructure.pdf",
     "page": "/systems/",
-    "summary": "Hands-on IT support and systems experience through field inventory work, customer troubleshooting, and personal Windows/Linux projects. Uses PowerShell and system diagnostics to keep local tools running.",
+    "summary": "Hands-on IT support and systems operations practitioner combining customer technical support, a field IT internship, and Linux/scripting coursework. Automates Windows/WSL2 workstation setups, PowerShell asset scripts, Tailscale/OpenSSH remote access, NVML GPU guards, and recoverable local service stacks.",
     "skills": [
       [
-        "Technical support",
-        "Windows 10/11, hardware diagnostics, application and account troubleshooting, asset inventory, documentation"
+        "IT support & endpoints",
+        "Windows 10/11 troubleshooting, hardware/software diagnostics, account & connectivity support, asset inventory (90+ devices), ticket escalation, documentation, Microsoft 365"
       ],
       [
-        "Infrastructure",
-        "PowerShell, Linux/WSL2, Docker, Windows Server coursework, Azure fundamentals, Microsoft 365"
+        "Systems & cloud",
+        "PowerShell automation, Linux (Ubuntu/WSL2), Windows Server & VMware vSphere coursework, Docker/Compose, Azure Fundamentals (AZ-900), Microsoft 365 Fundamentals (MS-900)"
       ],
       [
-        "Operations",
-        "TCP/IP, DNS, Tailscale, ADB, process/port diagnostics, NVIDIA GPU monitoring, Ollama, Git/GitHub, SQLite backups"
+        "Networking & GPU ops",
+        "TCP/IP, DNS, Tailscale & OpenSSH firewall hardening, Wireshark, ADB, Windows Job Objects, NVML VRAM guard, Ollama/MODICY ops, SQLite backups, Git/GitHub"
       ]
     ],
     "projects": [
       [
-        "ICY ALL Registry & Control",
-        "Node.js, TypeScript, Windows",
-        "Organized local apps and services into one dashboard for launching tools, checking ports, and monitoring processes. Restricted which commands the dashboard can run."
+        "Workstation Hardening & Local AI Lab",
+        "PowerShell, WSL2, Docker, Tailscale, OpenSSH, NVML",
+        "Automated Windows/WSL2/Docker workstation setup with Tailscale/OpenSSH firewall hardening, NVML VRAM guards on an 8 GB RTX 4060, and hash-verified NTFS junction moves reclaiming 57 GB."
       ],
       [
-        "Local AI Infrastructure & Storage",
-        "PowerShell, NTFS junctions, CUDA",
-        "Freed 57 GB on the system drive by moving model files and caches, then verifying that the copies matched. Measured GPU memory use to plan which models could run."
+        "MODICY & Batch Orchestrator Ops",
+        "Python, FastAPI, SQLite WAL, NVML, Playwright MCP",
+        "Operated an OpenAI-compatible local model router (78-run benchmark, router.py thinking-token fix) and a 42-batch/97-task multi-agent job queue with workspace locks and recovery."
       ],
       [
-        "Agent Orchestration & Distributed Tests",
-        "Python, SQLite, ADB, Ray",
-        "Created a multi-agent task queue with recovery and ran tests across a laptop and phone. Failure tests recovered without losing any work chunks."
+        "ICY ALL Registry & Control Plane",
+        "Node.js, TypeScript, React, Windows Job Objects",
+        "Directed and verified a Windows service catalog tracking 100 local systems and 68 relationships with port/listener inspection, PID/birth-time checks, and allowlisted lifecycle controls."
+      ],
+      [
+        "Android & Cross-Device Ops",
+        "ADB, Tailscale, Kotlin, SHA-256",
+        "Deployed and verified on-device Android builds over ADB alongside token-authenticated, SHA-256 hash-verified Tailscale catalog sync with atomic swap and rollback protection."
       ]
     ]
   },
   {
     "slug": "creative",
-    "title": "Creative Technologist",
-    "subtitle": "Interactive & Scientific Software",
-    "filename": "Chad_Hamilton_Creative_Scientific_Mobile_Revised.pdf",
+    "title": "Creative & Mobile Engineer",
+    "subtitle": "Android Instruments, 3D Graphics & Scientific Tools",
+    "filename": "Chad_Hamilton_Creative_Mobile_Engineer.pdf",
     "page": "/projects/",
-    "summary": "Creates interactive 3D environments, simulations, and Android tools. Projects include scene editing, physics experiments, media tools, and sensor-based interfaces.",
+    "summary": "Builds offline-first native Android instruments, real-time 3D/WebGL environments, and deterministic scientific and media tools. Defines UX constraints and numerical invariants; directs multi-agent implementation, reviews and debugs code, and verifies builds with automated and on-device tests.",
     "skills": [
       [
-        "Graphics & media",
-        "Three.js, WebGL2, Canvas, Web Audio, glTF/OBJ/WebM/WAV, real-time interaction"
+        "Mobile & on-device",
+        "Kotlin, Jetpack Compose, Android SDK & Sensors, Health Connect, Java AudioRecord/AudioTrack, HeliBoard IME architecture, ADB on-device verification"
       ],
       [
-        "Scientific tools",
-        "Python, NumPy, SciPy, scikit-image, OpenCV, MuJoCo, signal processing, numerical simulation"
+        "3D graphics & media",
+        "Three.js r170, WebGL2, HTML5 Canvas, Web Audio API (look-ahead scheduler, OfflineAudioContext, FFT), glTF/OBJ/BVH/WebM/WAV pipelines, Mediabunny"
       ],
       [
-        "Mobile & web",
-        "Kotlin, Jetpack Compose, Android sensors, JavaScript, TypeScript, React, SQLite, Playwright"
+        "Scientific & web",
+        "Python, NumPy, SciPy, scikit-image, OpenCV, MuJoCo, DuckDB, TypeScript, React, TanStack Start, FastAPI/MODICY, Ollama, ONNX WebGPU, Playwright MCP, Vitest/pytest"
       ]
     ],
     "projects": [
       [
-        "ICY Compute Lab",
-        "CUDA, Taichi, Mitsuba 3, COLMAP, MuJoCo",
-        "Ran 28 GPU and systems experiments involving fluids, artificial life, optics, photogrammetry, and control. Recorded measurements and failed runs for comparison."
-      ],
-      [
-        "Discovery Lab & Convergence",
-        "JavaScript, Python, MuJoCo, SciPy",
-        "Made browser-based physics and numerical experiments with editable settings, exported measurements, and repeatable tests."
+        "Android Instrument Suite",
+        "Kotlin, Jetpack Compose, Android Sensors, ADB",
+        "Directed and verified physical-device Android builds: ORIENT zero-network celestial compass (109 tests, 406 sky-position checks), ICY Keyboard offline IME fork, and ICY Agent mobile companion."
       ],
       [
         "ICY Visual Lab & Movement Lab",
-        "Three.js, WebGL2, OBJ/BVH",
-        "Created a 3D scene editor and movement experiments. Used OBJ and BVH exports to move models and motion data between tools."
+        "TypeScript, JavaScript, Three.js r170, WebGL2, Ollama",
+        "Architected a multi-layer 2D/3D studio with schema-constrained local AI scene commands (86 tests) paired with a WebGL2 articulated 3D inverse-kinematics engine with OBJ/BVH export (85 tests)."
       ],
       [
-        "ICY WORLD & Android Instruments",
-        "Kotlin, Jetpack Compose",
-        "Built an Android launcher and offline sensor tools, then tested them on a physical phone."
+        "ICY Discovery Lab & Physics Workers",
+        "JavaScript ESM, Node.js Workers, Python, MuJoCo, SciPy",
+        "Directed a 24-instrument numerical workbench (2D fluid, RK4/Dormand-Prince, FFT/Welch; 76 unit, 48 Chromium checks) with SHA-256 evidence bundles and bounded Python physics workers."
+      ],
+      [
+        "THE ONE STUDIO & ICY Fieldwork",
+        "Web Audio API, Python, OpenCV, DuckDB, ONNX WebGPU",
+        "Architected a zero-build Web Audio sampler with OfflineAudioContext WAV export alongside a multimodal OpenCV/DuckDB analysis bench (34 tests) and WebGPU depth-estimation photo journal."
       ]
     ]
   }

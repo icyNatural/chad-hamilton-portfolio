@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { systemCases, recentWork, statusInfo } from '../src/data/systems.ts';
 import { flagshipOrder, trackSystems, getAnyCaseLink } from '../src/data/systems-index.ts';
+import { scanForPrivacyViolations } from './sync-from-icy-career.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -54,7 +55,15 @@ test('all referenced images exist and are reasonably small', () => {
 });
 
 test('public content excludes local paths, network addresses, device identifiers and secrets', () => {
-  const text = JSON.stringify({ systemCases, recentWork }) + read('src/pages/atlas/index.astro') + read('src/pages/index.astro');
+  const text =
+    JSON.stringify({ systemCases, recentWork }) +
+    read('src/pages/atlas/index.astro') +
+    read('src/pages/index.astro') +
+    read('src/layouts/Layout.astro') +
+    read('src/pages/resumes/index.astro') +
+    read('src/pages/archive/index.astro') +
+    read('src/data/resume-profiles.json') +
+    read('src/data/synced-evidence.json');
   const forbidden = {
     'local paths': /[CDEG]:(?:\\|\/){1,2}(?:Users|PROJECTS|ICY|BATCH|My Drive)/i,
     'tailnet addresses': /\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/,
@@ -64,7 +73,17 @@ test('public content excludes local paths, network addresses, device identifiers
   };
   for (const [label, re] of Object.entries(forbidden)) assert.ok(!re.test(text), `found ${label}: ${text.match(re)?.[0]}`);
   const emails = [...text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map(m => m[0].toLowerCase());
-  assert.deepEqual([...new Set(emails)].filter(e => e !== 'justchadham@gmail.com'), [], 'only the public contact address may appear');
+  assert.deepEqual([...new Set(emails)].filter(e => e !== 'icynatural@proton.me'), [], 'only icynatural@proton.me may appear');
+});
+
+test('career sync privacy scrubber rejects paths, tailnet IPs, device IDs, tokens, and non-Proton emails', () => {
+  assert.deepEqual(scanForPrivacyViolations('Contact icynatural@proton.me for details.'), []);
+  assert.ok(scanForPrivacyViolations('E:\\PROJECTS\\secret.txt').length > 0);
+  assert.ok(scanForPrivacyViolations('100.100.42.7').length > 0);
+  assert.ok(scanForPrivacyViolations('host.tailbe123.ts.net').length > 0);
+  assert.ok(scanForPrivacyViolations('device SM-S948U R3GL30 IsThisThingOn').length > 0);
+  assert.ok(scanForPrivacyViolations('Authorization: Bearer supersecrettoken123456').length > 0);
+  assert.ok(scanForPrivacyViolations('Justchadham@gmail.com').length > 0);
 });
 
 test('atlas links are public HTTPS deployments', () => {

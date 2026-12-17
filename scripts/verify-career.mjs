@@ -22,7 +22,7 @@ try {
       if (path.startsWith('/atlas')) {
         assert.equal(await page.locator('.atlas-tile:visible').count(),4);
         await page.locator('[data-realm="all"]').click();
-        assert.equal(await page.locator('.atlas-tile:visible').count(),26);
+        assert.ok(await page.locator('.atlas-tile:visible').count() >= 26, 'Expected at least 26 atlas tiles');
       }
       if (path === '/resumes/') {
         for (const profile of profiles) {

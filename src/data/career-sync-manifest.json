@@ -1,0 +1,29 @@
+{
+  "schema": "icy-portfolio-career-sync-manifest/v1",
+  "description": "Explicit opt-in allowlist of public evidence claim IDs permitted to sync from icy-career into the public portfolio. Private job applications, emails, local paths, and unapproved claims are never published.",
+  "allowedContactEmail": "icynatural@proton.me",
+  "allowedClaimIds": [
+    "ev-agentic-01",
+    "ev-agentic-02",
+    "ev-orch-01",
+    "ev-orch-02",
+    "ev-mcp-01",
+    "ev-mcp-02",
+    "ev-auto-01",
+    "ev-modicy-01",
+    "ev-modicy-02",
+    "ev-arch-01",
+    "ev-test-01",
+    "ev-test-02",
+    "ev-deploy-01",
+    "ev-deploy-02",
+    "ev-android-01",
+    "ev-android-02",
+    "ev-api-01",
+    "ev-netsec-01",
+    "ev-netsec-02",
+    "ev-pub-01",
+    "ev-edu-01",
+    "ev-work-01"
+  ]
+}

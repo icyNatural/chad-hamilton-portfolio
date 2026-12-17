@@ -37,7 +37,7 @@ export const getAnyCaseLink = (slug: string): CaseLink => {
 };
 
 /** Home-page order: strongest, most recent engineering first. */
-export const flagshipOrder = ['icy-world', 'local-ai-infrastructure', 'control', 'history-archive', 'visual-lab', 'agent-orchestrator', 'google-bridge', 'compute-lab'];
+export const flagshipOrder = ['icy-world', 'local-ai-infrastructure', 'agent-orchestrator', 'control', 'history-archive', 'visual-lab', 'google-bridge', 'compute-lab'];
 export const flagships = flagshipOrder.map(getAnyCaseLink);
 
 /** Per-track emphasis: different strengths, same facts. */

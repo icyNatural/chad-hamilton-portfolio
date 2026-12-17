@@ -15,11 +15,11 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const earlier = techProjects.filter(p => !['visual-lab', 'control'].includes(p.slug)).slice(0, 6);
 const timeline = [
   { when: 'Oct 2026', title: 'Applications with evidence', text: 'Event APIs, an offline Android sky instrument, media pipelines and a photo journal with real depth inference.' },
-  { when: 'Nov 7–10', title: 'Labs and case studies', text: 'Discovery Lab 1.0, Visual Lab 1.5 and the first three career tracks on this site.' },
+  { when: 'Nov 7–10', title: 'Labs and case studies', text: 'Discovery Lab 1.0, Visual Lab 1.5 and the first career tracks on this site.' },
   { when: 'Nov 19', title: 'Recorded demonstrations', text: 'Real workflows filmed in the original applications, with limits stated beside each video.' },
-  { when: 'Nov 24–26', title: 'Data & local AI', text: '299k-visit history recovery, a benchmarked multimodal AI stack and AI-assisted geometry correction.' },
-  { when: 'Nov 27–29', title: 'Systems at scale', text: '28 compute experiments, a laptop + phone distributed run, ICY Sense lenses and agent orchestration.' },
-  { when: 'Nov 30 →', title: 'Mobile & private networks', text: 'ICY WORLD 0.8–0.10 on a physical phone, ICY Horizon preview, CH² staged for review.' },
+  { when: 'Nov 24–29', title: 'Data, local AI & compute', text: '299k-visit history recovery, 28 compute experiments, a laptop + phone distributed run and ICY Sense lenses.' },
+  { when: 'Nov 30 – Dec 6', title: 'Mobile & control hardening', text: 'ICY WORLD 0.8–0.13 on physical flagship hardware, companion Kotlin apps, ICY ALL 124-system registry and Tailscale-scoped OpenSSH.' },
+  { when: 'Dec 2026', title: 'MODICY, MCP & open source', text: 'MODICY 78-run benchmark (4B 0.573 → 0.709), Batch Orchestrator across 42 batches, Playwright & Node REPL MCP, NVML VRAM guard and the MIT AI Lab Installer.' },
 ];
 const statuses = Object.keys(statusInfo) as Status[];
 ---
@@ -29,10 +29,10 @@ const statuses = Object.keys(statusInfo) as Status[];
       <p class="tech-eyebrow">Independent developer · Dallas–Fort Worth</p>
       <h1>Chad Hamilton</h1>
       <p class="intro-line">I build Android apps, local AI tools and interactive simulations.</p>
-      <p>My background is in field IT and customer support. I use Kotlin, Python and TypeScript to build software that runs on my own hardware.</p>
+      <p>My background is in field IT and customer support. Using Kotlin, Python and TypeScript, I build local-first systems with measured benchmarks, recorded demonstrations, an interactive Meridian dependency map and five role-tailored resumes.</p>
       <div class="tech-linkrow">
         <a class="tech-button" href="#systems">See my work ↓</a>
-        <a href={base + 'resumes/'}>Choose a resume →</a>
+        <a href={base + 'resumes/'}>5 tailored resumes →</a>
       </div>
     </div>
     <a class="film" href="#demonstrations">
@@ -67,9 +67,9 @@ const statuses = Object.keys(statusInfo) as Status[];
     <div class="tech-linkrow"><a href={base+'atlas/'}>Try the experiments in the Atlas →</a></div>
   </section>
   <section class="tech-section tech-shell" aria-labelledby="evolution-heading">
-    <p class="tech-eyebrow"><span class="tech-section-number">03 /</span> Evolution · eight weeks</p>
+    <p class="tech-eyebrow"><span class="tech-section-number">03 /</span> Evolution · Oct – Dec 2026</p>
     <h2 id="evolution-heading">From applications<br />to infrastructure.</h2>
-    <p class="tech-lead">This portfolio launched with application case studies. Since then the work moved down the stack—into local AI, data recovery, device sync, automation and measured experiments.</p>
+    <p class="tech-lead">This portfolio launched with application case studies. Since then the work moved down the stack—into MODICY memory federation, NVML VRAM guards, MCP servers, multi-agent orchestration, mobile sync and measured experiments.</p>
     <ol class="sys-timeline">{timeline.map(t => <li><time>{t.when}</time><strong>{t.title}</strong><span>{t.text}</span></li>)}</ol>
   </section>
 
@@ -78,7 +78,7 @@ const statuses = Object.keys(statusInfo) as Status[];
   <section class="tech-section tech-shell" id="practice" aria-labelledby="practice-heading">
     <p class="tech-eyebrow"><span class="tech-section-number">04 /</span> How I build</p>
     <h2 id="practice-heading">AI-assisted engineering</h2>
-    <p class="tech-lead">I built a tool to coordinate coding agents including Claude Code and Codex. They write much of the implementation. I set requirements, review changes and test the results.</p>
+    <p class="tech-lead">I built Batch Orchestrator to coordinate coding agents including Claude Code, Codex, Antigravity, Gemini CLI and Aider under fail-closed scope guards. Agents write implementation slices; I set requirements, architecture and security boundaries, review every diff, debug failures and run verification.</p>
     <div class="sys-practice">
       <div><em>Define</em><strong>Requirements & constraints</strong><span>What the system must do, what it must never do, and what data must survive.</span></div>
       <div><em>Design</em><strong>Architecture & boundaries</strong><span>Trust boundaries, failure behavior, storage and where each capability runs.</span></div>
@@ -90,13 +90,13 @@ const statuses = Object.keys(statusInfo) as Status[];
   </section>
 
   <section class="tech-section tech-shell" aria-labelledby="recent-heading">
-    <p class="tech-eyebrow"><span class="tech-section-number">05 /</span> Also in progress</p>
+    <p class="tech-eyebrow"><span class="tech-section-number">05 /</span> Also in progress &amp; open source</p>
     <h2 id="recent-heading">Project notes</h2>
-    <p class="tech-lead">These projects are still in development.</p>
+    <p class="tech-lead">Open-source releases and projects still moving through verification.</p>
     <div class="sys-recent">{recentWork.map(w => (
       <article class={w.image ? '' : 'no-image'}>
         {w.image && <img src={base + w.image} alt={`${w.name} interface`} loading="lazy" decoding="async" />}
-        <div class="sys-recent__body"><StatusBadge status={w.status} /><h3>{w.name}</h3><p>{w.summary}</p><p class="sys-recent__detail">{w.detail}</p></div>
+        <div class="sys-recent__body"><StatusBadge status={w.status} /><h3>{w.name}</h3><p>{w.summary}</p><p class="sys-recent__detail">{w.detail}</p>{w.href && <p class="tech-linkrow"><a href={w.href} target="_blank" rel="noopener noreferrer">View repository ↗</a></p>}</div>
       </article>
     ))}</div>
   </section>
@@ -110,5 +110,5 @@ const statuses = Object.keys(statusInfo) as Status[];
   <TechEducation number="07" />
   <CertProject />
   <section class="tech-section tech-shell"><Ecosystem number="08" /></section>
-  <section class="tech-section tech-shell" id="about"><h2>Get in touch</h2><p>For software, IT or creative projects, reach me by email.</p><div class="tech-linkrow"><a class="tech-button" href="mailto:Justchadham@gmail.com">Let’s talk</a><a href={`${base}resumes/`}>Choose a resume →</a><a href="https://github.com/icyNatural">Public GitHub profile ↗</a><a href="https://icyclearer.com">Creative practice ↗</a></div></section>
+  <section class="tech-section tech-shell" id="about"><h2>Get in touch</h2><p>For software, IT, AI or cybersecurity roles, reach me at <a href="mailto:icynatural@proton.me">icynatural@proton.me</a>.</p><div class="tech-linkrow"><a class="tech-button" href="mailto:icynatural@proton.me">Email icynatural@proton.me</a><a href={`${base}resumes/`}>Choose a resume →</a><a href="https://github.com/icyNatural">Public GitHub profile ↗</a><a href="https://icyclearer.com">Creative practice ↗</a></div></section>
 </Layout>

@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
-// Public deployments only; each URL returned HTTP 200 on December 1, 2026.
+// Public deployments only; verified in December 2026.
 // Thumbnails are captures of the public pages themselves.
 const realms = [
   { id: 'observe', label: 'Observe · nature & body' },
@@ -25,11 +25,12 @@ const sites = [
   { name: 'Echoes of Now', realm: 'inquiry', url: 'https://reality.icynatural.now', desc: 'Capture before you interpret.' },
   { name: 'Generative Reality', realm: 'inquiry', url: 'https://icynatural.github.io/generative-reality/', desc: 'A research-facing web essay on agency and affordances.' },
   { name: 'Semantic Archaeology', realm: 'knowledge', url: 'https://language.icynatural.now', desc: 'Etymology as excavation: how words changed meaning.', img: 'semantic-archaeology' },
-  { name: 'ICY Independent Studies', realm: 'knowledge', url: 'https://study.icyclearer.com', desc: 'An independent-study curriculum with local-only progress.', img: 'icy-independent-studies' },
-  { name: 'ICY CERT', realm: 'knowledge', url: 'https://cert.icyclearer.com', desc: 'Security+ study deck with 519 original records.', },
+  { name: 'ICY Independent Studies', realm: 'knowledge', url: 'https://study.icyclearer.com', desc: 'Self-directed engineering and science curriculum with local-first progress tracking.', img: 'icy-independent-studies' },
+  { name: 'ICY CERT', realm: 'knowledge', url: 'https://cert.icyclearer.com', desc: 'Multi-credential IT & cybersecurity study system (519 Security+ records, local progress).' },
+  { name: 'ICY AI Lab Installer (MIT)', realm: 'knowledge', url: 'https://github.com/icyNatural/icy-ai-lab-installer', desc: 'Public MIT open-source local AI lab bootstrapper (PowerShell, WSL2, Docker Compose, Pester CI).' },
   { name: 'Greek Mind Atlas', realm: 'knowledge', url: 'https://greekmind.icynatural.now', desc: 'Concepts and thinkers of Greek philosophy.' },
   { name: 'Process Lens', realm: 'knowledge', url: 'https://process.icynatural.now', desc: 'The verbs beneath the world.' },
-  { name: 'Photogression', realm: 'media', url: 'https://photogression.icyclearer.com', desc: 'A perception-first field journal for photographic practice.', img: 'photogression' },
+  { name: 'Photogression', realm: 'media', url: 'https://photogression.icyclearer.com', desc: 'Perception-first photographic field journal with local depth-assisted spatial study.', img: 'photogression' },
   { name: 'IcySense', realm: 'media', url: 'https://vision.icynatural.now', desc: 'A camera-first visual scanner (earlier public version).', img: 'icysense' },
   { name: 'ICY ART', realm: 'media', url: 'https://art.icyclearer.com', desc: 'A visual discovery archive.' },
   { name: 'ICY Music Lab', realm: 'media', url: 'https://music.icyclearer.com', desc: 'A piano explorer.' },

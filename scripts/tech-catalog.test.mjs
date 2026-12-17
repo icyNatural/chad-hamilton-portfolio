@@ -18,6 +18,11 @@ test('every case has concrete evidence, limits and an architecture flow',()=>{
 });
 test('career selection targets valid cases and unchanged matching PDF files',()=>{
  for(const [track,info]of Object.entries(trackInfo)){for(const slug of info.projects)assert.ok(getProject(slug),track);const pdf=fs.readFileSync(path.join(root,'public/resumes',info.resume));assert.equal(pdf.subarray(0,5).toString(),'%PDF-');}
+ const profiles=JSON.parse(fs.readFileSync(path.join(root,'src/data/resume-profiles.json'),'utf8'));
+ assert.equal(profiles.length,5);
+ for(const p of profiles){const pdf=fs.readFileSync(path.join(root,'public/resumes',p.filename));assert.equal(pdf.subarray(0,5).toString(),'%PDF-',p.filename);}
+ const diskPdfs=fs.readdirSync(path.join(root,'public/resumes')).filter(f=>f.endsWith('.pdf')).sort();
+ assert.deepEqual(diskPdfs,profiles.map(p=>p.filename).sort(),'public/resumes should contain only the 5 current profile PDFs');
 });
 test('curated public catalog excludes local paths, credentials and private source links',()=>{
  const text=JSON.stringify(techProjects);assert.doesNotMatch(text,/[CDE]:[\\/](?:Users|PROJECTS|Resume|ICY)|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY/);
